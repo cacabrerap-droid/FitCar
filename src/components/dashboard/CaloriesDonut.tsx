@@ -1,40 +1,72 @@
-import { useMemo } from 'react';
+import { useEffect, useRef } from 'react';
 import { Flame } from 'lucide-react';
 
 interface CaloriesDonutProps {
   consumed: number;
   goal: number;
+  size?: number;
+  strokeWidth?: number;
+  showLabel?: boolean;
 }
 
-export default function CaloriesDonut({ consumed, goal }: CaloriesDonutProps) {
-  const pct = useMemo(() => Math.min(goal > 0 ? consumed / goal : 0, 1), [consumed, goal]);
-  const radius = 42;
+export default function CaloriesDonut({ 
+  consumed, 
+  goal, 
+  size = 120, 
+  strokeWidth = 10,
+  showLabel = true 
+}: CaloriesDonutProps) {
+  const svgRef = useRef<SVGCircleElement>(null);
+  const pct = goal > 0 ? Math.min(consumed / goal, 1) : 0;
+  const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - pct);
   const remaining = Math.max(0, goal - consumed);
 
+  useEffect(() => {
+    if (svgRef.current) {
+      svgRef.current.style.strokeDashoffset = String(offset);
+    }
+  }, [offset]);
+
   return (
-    <div className="relative w-40 h-40 mx-auto">
-      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r={radius} stroke="#E2E8F0" strokeWidth="10" fill="none" />
+    <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
+      <svg className="w-full h-full -rotate-90" viewBox={`0 0 ${size} ${size}`}>
+        <defs>
+          <linearGradient id="emeraldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#10B981" />
+            <stop offset="100%" stopColor="#34D399" />
+          </linearGradient>
+        </defs>
         <circle
-          cx="50"
-          cy="50"
+          cx={size / 2}
+          cy={size / 2}
           r={radius}
-          stroke="#10B981"
-          strokeWidth="10"
+          stroke="#F1F5F9"
+          strokeWidth={strokeWidth}
+          fill="none"
+        />
+        <circle
+          ref={svgRef}
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke="url(#emeraldGradient)"
+          strokeWidth={strokeWidth}
           fill="none"
           strokeDasharray={circumference}
-          strokeDashoffset={offset}
+          strokeDashoffset={circumference}
           strokeLinecap="round"
-          className="transition-all duration-500"
+          className="transition-all duration-1000 ease-out"
         />
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-        <Flame className="w-4 h-4 text-emerald-500 mt-1" />
-        <span className="text-xl font-bold text-slate-900 dark:text-slate-50">{remaining}</span>
-        <span className="text-xs text-slate-500 dark:text-slate-500">restantes</span>
-      </div>
+      {showLabel && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+          <Flame className="w-5 h-5 text-emerald-500 mb-1" />
+          <span className="text-2xl font-extrabold text-slate-900">{remaining.toLocaleString('es-ES')}</span>
+          <span className="text-xs font-medium text-slate-500">restantes</span>
+        </div>
+      )}
     </div>
   );
 }

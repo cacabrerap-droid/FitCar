@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F8FAFC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fitcar">
+  <title>Fitcar - Mockup Estilo Fitia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fitia-bg': '#F8FAFC',
+            'fitia-card': '#FFFFFF',
+            'fitia-emerald': '#10B981',
+            'fitia-emerald-light': '#D1FAE5',
+            'fitia-protein': '#3B82F6',
+            'fitia-protein-light': '#DBEAFE',
+            'fitia-carbs': '#F97316',
+            'fitia-carbs-light': '#FFEDD5',
+            'fitia-fat': '#F59E0B',
+            'fitia-fat-light': '#FEF3C7',
+            'fitia-text': '#0F172A',
+            'fitia-text-secondary': '#475569',
+            'fitia-text-muted': '#94A3B8',
+            'fitia-border': '#E2E8F0',
+            'fitia-divider': '#F1F5F9',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.03)',
+            'card-hover': '0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04)',
+            'fab': '0 4px 20px -4px rgb(16 185 129 / 0.4), 0 2px 8px -2px rgb(16 185 129 / 0.2)',
+          },
+          borderRadius: {
+            'xl': '1rem',
+            '2xl': '1.25rem',
+            '3xl': '1.5rem',
+            '4xl': '2rem',
+            'full': '9999px',
+          },
+          spacing: {
+            'safe-bottom': 'env(safe-area-inset-bottom)',
+            'safe-top': 'env(safe-area-inset-top)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: light; }
+    }
+    .gradient-emerald { background: linear-gradient(135deg, #10B981 0%, #059669 100%); }
+    .gradient-protein { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
+    .gradient-carbs { background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); }
+    .gradient-fat { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+    .animate-pulse-soft { animation: pulseSoft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+    .animate-slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-scale-in { animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .meal-row { transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .meal-row:active { transform: scale(0.99); }
+    input[type="number"] { -moz-appearance: textfield; }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-fitia-bg text-fitia-text min-h-screen pb-safe-bottom">
+  
+  <!-- HEADER / STATUS BAR -->
+  <div class="h-safe-top bg-fitia-bg"></div>
+  
+  <!-- MAIN CONTENT -->
+  <main class="pb-32 animate-slide-up">
+    <div class="px-4 pt-4 pb-2">
+      
+      <!-- DATE NAVIGATION -->
+      <div class="flex items-center justify-between mb-6" id="dateNav">
+        <button class="p-2 rounded-xl bg-fitia-card border border-fitia-border shadow-card active:scale-95 transition-transform" aria-label="Día anterior">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-fitia-text-secondary">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="text-center">
+          <div class="text-xs font-medium text-fitia-text-muted uppercase tracking-wider" id="dayLabel">Lunes, 9 Dic</div>
+          <div class="text-lg font-bold text-fitia-text" id="dateLabel">9 de Diciembre</div>
+        </div>
+        <button class="p-2 rounded-xl bg-fitia-card border border-fitia-border shadow-card active:scale-95 transition-transform" aria-label="Día siguiente">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-fitia-text-secondary">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- CALORIE RING CARD -->
+      <div class="bg-fitia-card rounded-3xl shadow-card border border-fitia-border p-6 mb-4 animate-slide-up" style="animation-delay: 0.05s;">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="text-xs font-medium text-fitia-text-muted uppercase tracking-wider">Meta diaria</p>
+            <p class="text-3xl font-extrabold text-fitia-text mt-0.5">1,800 <span class="text-sm font-medium text-fitia-text-muted">kcal</span></p>
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-fitia-emerald-light flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+              <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+              <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+              <path d="M18.364 18.364a.75.75 0 0 0 1.06 0 9.063 9.063 0 0 1 0-12.81.75.75 0 1 0-1.061 1.06 7.563 7.563 0 0 0 0 10.69z"></path>
+              <path d="M12 4a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V4.75a.75.75 0 0 1 .75-.75z"></path>
+              <path d="M12 19.25a.75.75 0 0 1 .75.75V22a.75.75 0 0 1-1.5 0v-2.25a.75.75 0 0 1 .75-.75z"></path>
+              <path d="M4.939 4.939a.75.75 0 1 1 1.061-1.06 9.063 9.063 0 0 1 0 12.81.75.75 0 1 1-1.061-1.06 7.563 7.563 0 0 0 0-10.69z"></path>
+              <path d="M18.364 5.636a.75.75 0 1 0-1.061 1.06 7.563 7.563 0 0 1 0 10.69.75.75 0 1 0 1.061-1.06 9.063 9.063 0 0 1 0-12.81z"></path>
+            </svg>
+          </div>
+        </div>
+        
+        <!-- RING PROGRESS -->
+        <div class="flex items-center justify-center gap-6">
+          <div class="relative w-40 h-40">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#F1F5F9" stroke-width="8"/>
+              <circle id="calorieRing" cx="50" cy="50" r="42" fill="none" stroke="url(#emeraldGradient)" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="200" class="transition-all duration-1000 ease-out"/>
+              <defs>
+                <linearGradient id="emeraldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10B981"/>
+                  <stop offset="100%" stop-color="#34D399"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div class="text-4xl font-extrabold text-fitia-text" id="remainingCalories">1,446</div>
+              <div class="flex items-center gap-1 mt-1">
+                <span class="text-xs font-medium text-fitia-text-muted">restantes</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse-soft">
+                  <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+                  <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+                  <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex-1 space-y-3">
+            <div class="p-4 rounded-2xl bg-fitia-protein-light border border-fitia-border/50">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-fitia-protein uppercase tracking-wider">Proteína</span>
+                <span class="text-sm font-bold text-fitia-text">96 / 140g</span>
+              </div>
+              <div class="h-2 bg-fitia-border rounded-full overflow-hidden">
+                <div class="h-full bg-fitia-protein rounded-full transition-all duration-1000" style="width: 68.6%"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-fitia-carbs-light border border-fitia-border/50">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-fitia-carbs uppercase tracking-wider">Carbohidratos</span>
+                <span class="text-sm font-bold text-fitia-text">168 / 198g</span>
+              </div>
+              <div class="h-2 bg-fitia-border rounded-full overflow-hidden">
+                <div class="h-full bg-fitia-carbs rounded-full transition-all duration-1000" style="width: 84.8%"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-fitia-fat-light border border-fitia-border/50">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-fitia-fat uppercase tracking-wider">Grasas</span>
+                <span class="text-sm font-bold text-fitia-text">36 / 50g</span>
+              </div>
+              <div class="h-2 bg-fitia-border rounded-full overflow-hidden">
+                <div class="h-full bg-fitia-fat rounded-full transition-all duration-1000" style="width: 72%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- CONSUMED / REMAINING SUMMARY -->
+        <div class="mt-6 pt-4 border-t border-fitia-divider grid grid-cols-2 gap-4">
+          <div class="text-center p-3 rounded-xl bg-fitia-emerald-light">
+            <p class="text-xs font-medium text-fitia-emerald uppercase tracking-wider">Consumidas</p>
+            <p class="text-2xl font-extrabold text-fitia-text mt-0.5" id="consumedCalories">354 kcal</p>
+          </div>
+          <div class="text-center p-3 rounded-xl bg-fitia-card border border-fitia-border">
+            <p class="text-xs font-medium text-fitia-text-muted uppercase tracking-wider">Restantes</p>
+            <p class="text-2xl font-extrabold text-fitia-emerald mt-0.5" id="remainingCalories2">1,446 kcal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ADD BUTTONS -->
+      <div class="grid grid-cols-4 gap-2 mb-6 animate-slide-up" style="animation-delay: 0.1s;">
+        <button class="quick-add-btn p-3 rounded-2xl bg-fitia-card border border-fitia-border shadow-card flex flex-col items-center gap-1.5 active:scale-[0.98] transition-transform" data-meal="breakfast">
+          <div class="w-10 h-10 rounded-xl bg-fitia-emerald-light flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+              <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+              <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+              <path d="M18.364 18.364a.75.75 0 0 0 1.06 0 9.063 9.063 0 0 1 0-12.81.75.75 0 1 0-1.061 1.06 7.563 7.563 0 0 0 0 10.69z"></path>
+              <path d="M12 4a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V4.75a.75.75 0 0 1 .75-.75z"></path>
+              <path d="M12 19.25a.75.75 0 0 1 .75.75V22a.75.75 0 0 1-1.5 0v-2.25a.75.75 0 0 1 .75-.75z"></path>
+              <path d="M4.939 4.939a.75.75 0 1 1 1.061-1.06 9.063 9.063 0 0 1 0 12.81.75.75 0 1 1-1.061-1.06 7.563 7.563 0 0 0 0-10.69z"></path>
+              <path d="M18.364 5.636a.75.75 0 1 0-1.061 1.06 7.563 7.563 0 0 1 0 10.69.75.75 0 1 0 1.061-1.06 9.063 9.063 0 0 1 0-12.81z"></path>
+            </svg>
+          </div>
+          <span class="text-xs font-medium text-fitia-text">Desayuno</span>
+          <span class="text-[10px] text-fitia-text-muted">354 kcal</span>
+        </button>
+        <button class="quick-add-btn p-3 rounded-2xl bg-fitia-card border border-fitia-border shadow-card flex flex-col items-center gap-1.5 active:scale-[0.98] transition-transform" data-meal="lunch">
+          <div class="w-10 h-10 rounded-xl bg-fitia-protein-light flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+              <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+              <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+            </svg>
+          </div>
+          <span class="text-xs font-medium text-fitia-text">Almuerzo</span>
+          <span class="text-[10px] text-fitia-text-muted">0 kcal</span>
+        </button>
+        <button class="quick-add-btn p-3 rounded-2xl bg-fitia-card border border-fitia-border shadow-card flex flex-col items-center gap-1.5 active:scale-[0.98] transition-transform" data-meal="snack">
+          <div class="w-10 h-10 rounded-xl bg-fitia-fat-light flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+          <span class="text-xs font-medium text-fitia-text">Once</span>
+          <span class="text-[10px] text-fitia-text-muted">0 kcal</span>
+        </button>
+        <button class="quick-add-btn p-3 rounded-2xl bg-fitia-card border border-fitia-border shadow-card flex flex-col items-center gap-1.5 active:scale-[0.98] transition-transform" data-meal="dinner">
+          <div class="w-10 h-10 rounded-xl bg-fitia-carbs-light flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+          <span class="text-xs font-medium text-fitia-text">Cena</span>
+          <span class="text-[10px] text-fitia-text-muted">0 kcal</span>
+        </button>
+      </div>
+
+      <!-- MEALS SECTIONS -->
+      <div class="space-y-5 animate-slide-up" style="animation-delay: 0.15s;" id="mealsContainer">
+        
+        <!-- DESAYUNO -->
+        <section class="meal-section" data-meal="breakfast">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-fitia-emerald"></div>
+              <h3 class="font-semibold text-fitia-text">Desayuno</h3>
+              <span class="text-xs font-medium text-fitia-emerald bg-fitia-emerald-light px-2 py-0.5 rounded-full">354 kcal</span>
+            </div>
+            <button class="add-food-btn p-2 rounded-xl bg-fitia-emerald-light text-fitia-emerald active:scale-95 transition-transform" aria-label="Agregar a Desayuno">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="space-y-2" id="breakfastItems">
+            <!-- Food Item 1 -->
+            <div class="meal-row bg-fitia-card rounded-2xl border border-fitia-border p-3 shadow-card flex items-center gap-3">
+              <div class="w-14 h-14 rounded-xl bg-fitia-emerald-light flex items-center justify-center flex-shrink-0">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+                  <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+                  <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-fitia-text truncate pr-2">Huevos revueltos</p>
+                  <span class="text-sm font-semibold text-fitia-emerald">143 kcal</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-xs text-fitia-text-muted">2 unidades (100g)</span>
+                  <span class="text-[10px] text-fitia-text-muted">·</span>
+                  <span class="text-xs font-medium text-fitia-protein bg-fitia-protein-light px-1.5 py-0.5 rounded">13g P</span>
+                  <span class="text-xs font-medium text-fitia-carbs bg-fitia-carbs-light px-1.5 py-0.5 rounded">1g C</span>
+                  <span class="text-xs font-medium text-fitia-fat bg-fitia-fat-light px-1.5 py-0.5 rounded">10g G</span>
+                </div>
+              </div>
+              <button class="p-2 rounded-xl bg-fitia-divider text-fitia-text-muted hover:bg-fitia-border active:scale-95 transition-all" aria-label="Opciones">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <circle cx="19" cy="12" r="1"></circle>
+                  <circle cx="5" cy="12" r="1"></circle>
+                </svg>
+              </button>
+            </div>
+            
+            <!-- Food Item 2 -->
+            <div class="meal-row bg-fitia-card rounded-2xl border border-fitia-border p-3 shadow-card flex items-center gap-3">
+              <div class="w-14 h-14 rounded-xl bg-fitia-emerald-light flex items-center justify-center flex-shrink-0">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+                  <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+                  <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-fitia-text truncate pr-2">Leche entera</p>
+                  <span class="text-sm font-semibold text-fitia-emerald">110 kcal</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-xs text-fitia-text-muted">1 taza (240ml)</span>
+                  <span class="text-[10px] text-fitia-text-muted">·</span>
+                  <span class="text-xs font-medium text-fitia-protein bg-fitia-protein-light px-1.5 py-0.5 rounded">8g P</span>
+                  <span class="text-xs font-medium text-fitia-carbs bg-fitia-carbs-light px-1.5 py-0.5 rounded">12g C</span>
+                  <span class="text-xs font-medium text-fitia-fat bg-fitia-fat-light px-1.5 py-0.5 rounded">8g G</span>
+                </div>
+              </div>
+              <button class="p-2 rounded-xl bg-fitia-divider text-fitia-text-muted hover:bg-fitia-border active:scale-95 transition-all" aria-label="Opciones">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <circle cx="19" cy="12" r="1"></circle>
+                  <circle cx="5" cy="12" r="1"></circle>
+                </svg>
+              </button>
+            </div>
+            
+            <!-- Food Item 3 -->
+            <div class="meal-row bg-fitia-card rounded-2xl border border-fitia-border p-3 shadow-card flex items-center gap-3">
+              <div class="w-14 h-14 rounded-xl bg-fitia-emerald-light flex items-center justify-center flex-shrink-0">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+                  <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+                  <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-fitia-text truncate pr-2">Avena</p>
+                  <span class="text-sm font-semibold text-fitia-emerald">101 kcal</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-xs text-fitia-text-muted">1/3 taza (40g)</span>
+                  <span class="text-[10px] text-fitia-text-muted">·</span>
+                  <span class="text-xs font-medium text-fitia-protein bg-fitia-protein-light px-1.5 py-0.5 rounded">4g P</span>
+                  <span class="text-xs font-medium text-fitia-carbs bg-fitia-carbs-light px-1.5 py-0.5 rounded">18g C</span>
+                  <span class="text-xs font-medium text-fitia-fat bg-fitia-fat-light px-1.5 py-0.5 rounded">2g G</span>
+                </div>
+              </div>
+              <button class="p-2 rounded-xl bg-fitia-divider text-fitia-text-muted hover:bg-fitia-border active:scale-95 transition-all" aria-label="Opciones">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <circle cx="19" cy="12" r="1"></circle>
+                  <circle cx="5" cy="12" r="1"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ALMUERZO -->
+        <section class="meal-section" data-meal="lunch">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-fitia-protein"></div>
+              <h3 class="font-semibold text-fitia-text">Almuerzo</h3>
+              <span class="text-xs font-medium text-fitia-protein bg-fitia-protein-light px-2 py-0.5 rounded-full">0 kcal</span>
+            </div>
+            <button class="add-food-btn p-2 rounded-xl bg-fitia-protein-light text-fitia-protein active:scale-95 transition-transform" aria-label="Agregar a Almuerzo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="bg-fitia-card rounded-2xl border border-fitia-border p-4 text-center">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2">
+              <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+              <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+              <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+            </svg>
+            <p class="text-sm text-fitia-text-muted">No hay alimentos registrados</p>
+            <p class="text-xs text-fitia-text-muted mt-1">Toca el botón + para agregar</p>
+          </div>
+        </section>
+
+        <!-- ONCE -->
+        <section class="meal-section" data-meal="snack">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-fitia-fat"></div>
+              <h3 class="font-semibold text-fitia-text">Once</h3>
+              <span class="text-xs font-medium text-fitia-fat bg-fitia-fat-light px-2 py-0.5 rounded-full">0 kcal</span>
+            </div>
+            <button class="add-food-btn p-2 rounded-xl bg-fitia-fat-light text-fitia-fat active:scale-95 transition-transform" aria-label="Agregar a Once">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="bg-fitia-card rounded-2xl border border-fitia-border p-4 text-center">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+            <p class="text-sm text-fitia-text-muted">No hay alimentos registrados</p>
+            <p class="text-xs text-fitia-text-muted mt-1">Toca el botón + para agregar</p>
+          </div>
+        </section>
+
+        <!-- CENA -->
+        <section class="meal-section" data-meal="dinner">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-fitia-carbs"></div>
+              <h3 class="font-semibold text-fitia-text">Cena</h3>
+              <span class="text-xs font-medium text-fitia-carbs bg-fitia-carbs-light px-2 py-0.5 rounded-full">0 kcal</span>
+            </div>
+            <button class="add-food-btn p-2 rounded-xl bg-fitia-carbs-light text-fitia-carbs active:scale-95 transition-transform" aria-label="Agregar a Cena">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="bg-fitia-card rounded-2xl border border-fitia-border p-4 text-center">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <p class="text-sm text-fitia-text-muted">No hay alimentos registrados</p>
+            <p class="text-xs text-fitia-text-muted mt-1">Toca el botón + para agregar</p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-fitia-card border-t border-fitia-border safe-area-bottom z-50" style="padding-bottom: max(env(safe-area-inset-bottom), 12px);">
+    <div class="flex items-center justify-around h-16 pt-safe-bottom">
+      <button class="nav-btn flex flex-col items-center gap-1 px-3 py-2 active:scale-95 transition-transform" data-page="home" aria-label="Inicio">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span class="text-[10px] font-semibold text-fitia-emerald nav-label">Inicio</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center gap-1 px-3 py-2 active:scale-95 transition-transform" data-page="diary" aria-label="Diario">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="text-[10px] font-medium text-fitia-text-muted nav-label">Diario</span>
+      </button>
+      
+      <!-- FAB CENTER BUTTON -->
+      <button class="fab-button fixed bottom-20 left-1/2 -translate-x-1/2 z-50" aria-label="Agregar comida" style="bottom: calc(env(safe-area-inset-bottom) + 88px);">
+        <div class="w-14 h-14 rounded-full gradient-emerald shadow-fab flex items-center justify-center active:scale-[0.92] transition-transform">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </div>
+        <!-- Quick actions menu -->
+        <div class="fab-menu absolute bottom-full left-1/2 -translate-x-1/2 mb-3 opacity-0 invisible scale-95 transition-all duration-200" style="z-index: 100;">
+          <div class="bg-fitia-card rounded-3xl shadow-card border border-fitia-border p-2 flex gap-2">
+            <button class="fab-action w-12 h-12 rounded-2xl bg-fitia-emerald-light text-fitia-emerald flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform" data-action="photo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span class="text-[10px] font-medium">Foto</span>
+            </button>
+            <button class="fab-action w-12 h-12 rounded-2xl bg-fitia-protein-light text-fitia-protein flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform" data-action="voice">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="8" y1="19" x2="8" y2="22"></line>
+                <line x1="16" y1="19" x2="16" y2="22"></line>
+              </svg>
+              <span class="text-[10px] font-medium">Voz</span>
+            </button>
+            <button class="fab-action w-12 h-12 rounded-2xl bg-fitia-carbs-light text-fitia-carbs flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform" data-action="barcode">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="3" y2="18"></line>
+                <line x1="7" y1="6" x2="7" y2="18"></line>
+                <line x1="11" y1="6" x2="11" y2="18"></line>
+                <line x1="15" y1="6" x2="15" y2="18"></line>
+                <line x1="19" y1="6" x2="19" y2="18"></line>
+                <line x1="23" y1="6" x2="23" y2="18"></line>
+              </svg>
+              <span class="text-[10px] font-medium">Código</span>
+            </button>
+            <button class="fab-action w-12 h-12 rounded-2xl bg-fitia-fat-light text-fitia-fat flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform" data-action="search">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span class="text-[10px] font-medium">Buscar</span>
+            </button>
+          </div>
+          <div class="w-3 h-3 bg-fitia-card rotate-45 -translate-x-1/2 left-1/2 absolute bottom-[-6px] border-b border-r border-fitia-border"></div>
+        </div>
+      </button>
+      
+      <button class="nav-btn flex flex-col items-center gap-1 px-3 py-2 active:scale-95 transition-transform" data-page="recipes" aria-label="Recetas">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+          <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+          <path d="M21 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75z"></path>
+          <path d="M4.25 12a.75.75 0 0 0 0 1.5H6.5a.75.75 0 0 0 0-1.5H4.25z"></path>
+        </svg>
+        <span class="text-[10px] font-medium text-fitia-text-muted nav-label">Recetas</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center gap-1 px-3 py-2 active:scale-95 transition-transform" data-page="profile" aria-label="Perfil">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span class="text-[10px] font-medium text-fitia-text-muted nav-label">Perfil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ADD FOOD MODAL -->
+  <div id="addFoodModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="modalBackdrop"></div>
+    <div class="absolute bottom-0 left-0 right-0 bg-fitia-card rounded-t-4xl shadow-2xl max-h-[90vh] flex flex-col animate-slide-up" style="animation-delay: 0.05s;">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between p-4 border-b border-fitia-divider sticky top-0 bg-fitia-card z-10">
+        <h2 id="modalTitle" class="text-lg font-semibold text-fitia-text">Agregar a Desayuno</h2>
+        <button id="closeModal" class="p-2 rounded-xl bg-fitia-divider text-fitia-text-muted hover:bg-fitia-border active:scale-95 transition-all" aria-label="Cerrar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Tabs -->
+      <div class="flex border-b border-fitia-divider px-4" role="tablist">
+        <button class="modal-tab flex-1 py-3 text-center text-sm font-medium text-fitia-emerald border-b-2 border-fitia-emerald" data-tab="photo" role="tab" aria-selected="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-1">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span class="block">Foto</span>
+        </button>
+        <button class="modal-tab flex-1 py-3 text-center text-sm font-medium text-fitia-text-muted" data-tab="voice" role="tab" aria-selected="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-1">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="8" y1="19" x2="8" y2="22"></line>
+            <line x1="16" y1="19" x2="16" y2="22"></line>
+          </svg>
+          <span class="block">Voz</span>
+        </button>
+        <button class="modal-tab flex-1 py-3 text-center text-sm font-medium text-fitia-text-muted" data-tab="barcode" role="tab" aria-selected="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-1">
+            <line x1="3" y1="6" x2="3" y2="18"></line>
+            <line x1="7" y1="6" x2="7" y2="18"></line>
+            <line x1="11" y1="6" x2="11" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="18"></line>
+            <line x1="19" y1="6" x2="19" y2="18"></line>
+            <line x1="23" y1="6" x2="23" y2="18"></line>
+          </svg>
+          <span class="block">Código</span>
+        </button>
+        <button class="modal-tab flex-1 py-3 text-center text-sm font-medium text-fitia-text-muted" data-tab="search" role="tab" aria-selected="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-1">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="block">Buscar</span>
+        </button>
+      </div>
+      
+      <!-- Tab Content -->
+      <div class="flex-1 overflow-y-auto p-4" id="tabContent">
+        <!-- Photo Tab -->
+        <div class="tab-panel" data-tab="photo">
+          <div class="space-y-4">
+            <div class="aspect-video bg-fitia-divider rounded-2xl border-2 border-dashed border-fitia-border/50 flex flex-col items-center justify-center p-6 relative">
+              <input type="file" accept="image/*" capture="environment" class="absolute inset-0 w-full h-full opacity-0" id="photoInput">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <p class="text-center text-fitia-text-secondary font-medium">Toca para tomar foto o seleccionar</p>
+              <p class="text-xs text-fitia-text-muted text-center mt-1">O arrastra una imagen aquí</p>
+            </div>
+            
+            <div class="bg-fitia-divider/50 rounded-2xl p-4">
+              <label class="block text-sm font-medium text-fitia-text-secondary mb-2">Contexto (opcional)</label>
+              <textarea rows="3" class="w-full bg-fitia-card border border-fitia-border rounded-xl px-4 py-3 text-fitia-text placeholder-fitia-text-muted focus:outline-none focus:ring-2 focus:ring-fitia-emerald/20 focus:border-fitia-emerald resize-none" placeholder="Ej: completo italiano en marraqueta, sin tomate, palta extra"></textarea>
+            </div>
+            
+            <button class="w-full gradient-emerald text-white py-3.5 rounded-2xl font-semibold text-base shadow-fab active:scale-[0.98] transition-transform">
+              Analizar con IA
+            </button>
+            
+            <p class="text-center text-xs text-fitia-text-muted">Requiere API Key de Gemini configurada en Ajustes</p>
+          </div>
+        </div>
+        
+        <!-- Voice Tab -->
+        <div class="tab-panel hidden" data-tab="voice">
+          <div class="space-y-4">
+            <div class="bg-fitia-emerald-light rounded-2xl p-6 text-center">
+              <button id="voiceBtn" class="w-24 h-24 rounded-full gradient-emerald flex items-center justify-center mx-auto mb-4 shadow-fab active:scale-[0.95] transition-transform" aria-label="Iniciar dictado">
+                <svg id="micIcon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                  <line x1="8" y1="19" x2="8" y2="22"></line>
+                  <line x1="16" y1="19" x2="16" y2="22"></line>
+                </svg>
+              </button>
+              <p class="text-fitia-text-secondary font-medium" id="voiceStatus">Toca para empezar a hablar</p>
+              <p class="text-xs text-fitia-text-muted mt-1">Habla en español natural</p>
+            </div>
+            
+            <div class="bg-fitia-divider/50 rounded-2xl p-4 min-h-[120px]">
+              <label class="block text-sm font-medium text-fitia-text-secondary mb-2">Texto reconocido</label>
+              <div id="voiceTranscript" class="text-fitia-text min-h-[60px] text-sm leading-relaxed">Tu texto aparecerá aquí...</div>
+            </div>
+            
+            <button class="w-full gradient-emerald text-white py-3.5 rounded-2xl font-semibold text-base shadow-fab active:scale-[0.98] transition-transform" disabled>
+              Analizar con IA
+            </button>
+          </div>
+        </div>
+        
+        <!-- Barcode Tab -->
+        <div class="tab-panel hidden" data-tab="barcode">
+          <div class="space-y-4">
+            <div class="aspect-video bg-fitia-divider rounded-2xl border border-fitia-border flex items-center justify-center relative overflow-hidden">
+              <div id="scannerArea" class="text-center text-fitia-text-muted">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2 text-fitia-emerald">
+                  <line x1="3" y1="6" x2="3" y2="18"></line>
+                  <line x1="7" y1="6" x2="7" y2="18"></line>
+                  <line x1="11" y1="6" x2="11" y2="18"></line>
+                  <line x1="15" y1="6" x2="15" y2="18"></line>
+                  <line x1="19" y1="6" x2="19" y2="18"></line>
+                  <line x1="23" y1="6" x2="23" y2="18"></line>
+                </svg>
+                <p class="font-medium">Apunta al código de barras</p>
+                <p class="text-xs text-fitia-text-muted mt-1">Se escanea automáticamente</p>
+              </div>
+              <div class="absolute inset-0 flex items-center pointer-events-none">
+                <div class="w-64 h-32 mx-auto border-2 border-fitia-emerald rounded-lg animate-pulse-soft"></div>
+              </div>
+            </div>
+            
+            <div class="flex gap-2">
+              <input type="text" placeholder="O ingresa el código manualmente" class="flex-1 bg-fitia-card border border-fitia-border rounded-xl px-4 py-3 text-fitia-text placeholder-fitia-text-muted focus:outline-none focus:ring-2 focus:ring-fitia-emerald/20 focus:border-fitia-emerald">
+              <button class="bg-fitia-emerald text-white px-6 py-3 rounded-2xl font-medium active:scale-[0.98] transition-transform">Buscar</button>
+            </div>
+            
+            <p class="text-center text-xs text-fitia-text-muted">Si el producto no existe, podrás fotografiar la tabla nutricional</p>
+          </div>
+        </div>
+        
+        <!-- Search Tab -->
+        <div class="tab-panel hidden" data-tab="search">
+          <div class="space-y-3">
+            <div class="relative">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" placeholder="Buscar alimentos, recetas, marcas..." class="w-full bg-fitia-divider border-0 rounded-xl pl-12 pr-4 py-3.5 text-fitia-text placeholder-fitia-text-muted focus:outline-none focus:ring-2 focus:ring-fitia-emerald/20">
+            </div>
+            
+            <div class="space-y-2">
+              <div class="flex items-center justify-between p-3 bg-fitia-card rounded-2xl border border-fitia-border">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-fitia-emerald-light flex items-center justify-center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-fitia-text">Huevos</p>
+                    <p class="text-xs text-fitia-text-muted">2 unidades · 143 kcal · 13g P</p>
+                  </div>
+                </div>
+                <button class="p-2 rounded-xl bg-fitia-emerald-light text-fitia-emerald active:scale-95 transition-transform" aria-label="Agregar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-fitia-card rounded-2xl border border-fitia-border">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-fitia-protein-light flex items-center justify-center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-fitia-text">Pechuga de pollo</p>
+                    <p class="text-xs text-fitia-text-muted">100g · 165 kcal · 31g P</p>
+                  </div>
+                </div>
+                <button class="p-2 rounded-xl bg-fitia-protein-light text-fitia-protein active:scale-95 transition-transform" aria-label="Agregar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-fitia-card rounded-2xl border border-fitia-border">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-fitia-carbs-light flex items-center justify-center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-fitia-text">Arroz blanco</p>
+                    <p class="text-xs text-fitia-text-muted">100g · 130 kcal · 28g C</p>
+                  </div>
+                </div>
+                <button class="p-2 rounded-xl bg-fitia-carbs-light text-fitia-carbs active:scale-95 transition-transform" aria-label="Agregar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-fitia-card rounded-2xl border border-fitia-border">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-fitia-fat-light flex items-center justify-center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-fitia-text">Aguacate</p>
+                    <p class="text-xs text-fitia-text-muted">1/2 unidad · 160 kcal · 15g G</p>
+                  </div>
+                </div>
+                <button class="p-2 rounded-xl bg-fitia-fat-light text-fitia-fat active:scale-95 transition-transform" aria-label="Agregar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL (Preview) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="settingsBackdrop"></div>
+    <div class="absolute bottom-0 left-0 right-0 bg-fitia-card rounded-t-4xl shadow-2xl max-h-[90vh] flex flex-col animate-slide-up">
+      <div class="flex items-center justify-between p-4 border-b border-fitia-divider sticky top-0 bg-fitia-card z-10">
+        <h2 class="text-lg font-semibold text-fitia-text">Ajustes</h2>
+        <button id="closeSettings" class="p-2 rounded-xl bg-fitia-divider text-fitia-text-muted hover:bg-fitia-border active:scale-95 transition-all">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-6">
+        <div class="border-b border-fitia-divider pb-6">
+          <h3 class="text-sm font-semibold text-fitia-text-secondary mb-4">Metas diarias</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-fitia-emerald-light rounded-2xl p-4">
+              <label class="block text-xs font-medium text-fitia-emerald uppercase tracking-wider mb-1">Calorías</label>
+              <input type="number" value="1800" class="w-full bg-fitia-card border border-fitia-border rounded-xl px-4 py-3 text-fitia-text font-bold text-xl focus:outline-none focus:ring-2 focus:ring-fitia-emerald/20 focus:border-fitia-emerald">
+            </div>
+            <div class="bg-fitia-protein-light rounded-2xl p-4">
+              <label class="block text-xs font-medium text-fitia-protein uppercase tracking-wider mb-1">Proteína (g)</label>
+              <input type="number" value="140" class="w-full bg-fitia-card border border-fitia-border rounded-xl px-4 py-3 text-fitia-text font-bold text-xl focus:outline-none focus:ring-2 focus:ring-fitia-protein/20 focus:border-fitia-protein">
+            </div>
+            <div class="bg-fitia-carbs-light rounded-2xl p-4">
+              <label class="block text-xs font-medium text-fitia-carbs uppercase tracking-wider mb-1">Carbos (g)</label>
+              <input type="number" value="198" class="w-full bg-fitia-card border border-fitia-border rounded-xl px-4 py-3 text-fitia-text font-bold text-xl focus:outline-none focus:ring-2 focus:ring-fitia-carbs/20 focus:border-fitia-carbs">
+            </div>
+            <div class="bg-fitia-fat-light rounded-2xl p-4">
+              <label class="block text-xs font-medium text-fitia-fat uppercase tracking-wider mb-1">Grasas (g)</label>
+              <input type="number" value="50" class="w-full bg-fitia-card border border-fitia-border rounded-xl px-4 py-3 text-fitia-text font-bold text-xl focus:outline-none focus:ring-2 focus:ring-fitia-fat/20 focus:border-fitia-fat">
+            </div>
+          </div>
+        </div>
+        
+        <div class="border-b border-fitia-divider pb-6">
+          <h3 class="text-sm font-semibold text-fitia-text-secondary mb-4">API Key de Google Gemini</h3>
+          <p class="text-xs text-fitia-text-muted mb-3">Necesaria para análisis de fotos, voz y códigos de barras. Se guarda solo en tu dispositivo.</p>
+          <div class="relative">
+            <input type="password" placeholder="Pega tu API Key aquí" class="w-full bg-fitia-divider border-0 rounded-xl px-4 py-3.5 text-fitia-text placeholder-fitia-text-muted focus:outline-none focus:ring-2 focus:ring-fitia-emerald/20 pr-12">
+            <button class="absolute right-3 top-1/2 -translate-y-1/2 text-fitia-text-muted hover:text-fitia-emerald transition-colors" aria-label="Mostrar/ocultar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <button class="w-full mt-3 gradient-emerald text-white py-3 rounded-2xl font-semibold active:scale-[0.98] transition-transform">Guardar clave</button>
+        </div>
+        
+        <div class="border-b border-fitia-divider pb-6">
+          <h3 class="text-sm font-semibold text-fitia-text-secondary mb-4">Respaldo de datos</h3>
+          <div class="flex gap-2">
+            <button class="flex-1 bg-fitia-card border border-fitia-border text-fitia-text py-3 rounded-2xl font-medium active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Exportar JSON
+            </button>
+            <button class="flex-1 bg-fitia-card border border-fitia-border text-fitia-text py-3 rounded-2xl font-medium active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              Importar JSON
+            </button>
+          </div>
+        </div>
+        
+        <button class="w-full bg-red-50 text-red-600 border border-red-100 py-3 rounded-2xl font-semibold active:scale-[0.98] transition-transform">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- MOCKUP INTERACTIONS ---
+    
+    // Tab switching
+    const modalTabs = document.querySelectorAll('.modal-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    
+    modalTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetTab = tab.dataset.tab;
+        
+        modalTabs.forEach(t => {
+          t.classList.remove('text-fitia-emerald', 'border-fitia-emerald');
+          t.classList.add('text-fitia-text-muted');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('text-fitia-emerald', 'border-fitia-emerald');
+        tab.classList.remove('text-fitia-text-muted');
+        tab.setAttribute('aria-selected', 'true');
+        
+        tabPanels.forEach(panel => {
+          if (panel.dataset.tab === targetTab) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+    
+    // FAB Menu Toggle
+    const fabButton = document.querySelector('.fab-button');
+    const fabMenu = document.querySelector('.fab-menu');
+    let fabOpen = false;
+    
+    fabButton.addEventListener('click', (e) => {
+      if (e.target.closest('.fab-action')) return;
+      fabOpen = !fabOpen;
+      if (fabOpen) {
+        fabMenu.classList.remove('opacity-0', 'invisible', 'scale-95');
+        fabMenu.classList.add('opacity-100', 'visible', 'scale-100');
+      } else {
+        fabMenu.classList.add('opacity-0', 'invisible', 'scale-95');
+        fabMenu.classList.remove('opacity-100', 'visible', 'scale-100');
+      }
+    });
+    
+    // Close FAB menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (fabOpen && !fabButton.contains(e.target)) {
+        fabOpen = false;
+        fabMenu.classList.add('opacity-0', 'invisible', 'scale-95');
+        fabMenu.classList.remove('opacity-100', 'visible', 'scale-100');
+      }
+    });
+    
+    // FAB Actions
+    document.querySelectorAll('.fab-action').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        openAddFoodModal(action);
+      });
+    });
+    
+    // Quick add buttons
+    document.querySelectorAll('.quick-add-btn, .add-food-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const meal = btn.dataset.meal || 'breakfast';
+        openAddFoodModal(null, meal);
+      });
+    });
+    
+    // Modal controls
+    const addFoodModal = document.getElementById('addFoodModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const closeModal = document.getElementById('closeModal');
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsBackdrop = document.getElementById('settingsBackdrop');
+    const closeSettings = document.getElementById('closeSettings');
+    
+    function openAddFoodModal(presetTab, meal) {
+      const mealNames = {
+        breakfast: 'Desayuno',
+        lunch: 'Almuerzo',
+        snack: 'Once',
+        dinner: 'Cena'
+      };
+      
+      if (meal) {
+        document.getElementById('modalTitle').textContent = `Agregar a ${mealNames[meal]}`;
+      }
+      
+      if (presetTab) {
+        const tab = document.querySelector(`.modal-tab[data-tab="${presetTab}"]`);
+        if (tab) tab.click();
+      }
+      
+      addFoodModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      
+      // Animate in
+      requestAnimationFrame(() => {
+        addFoodModal.querySelector('.animate-slide-up').style.animation = 'none';
+        requestAnimationFrame(() => {
+          addFoodModal.querySelector('.animate-slide-up').style.animation = '';
+        });
+      });
+    }
+    
+    function closeAddFoodModal() {
+      addFoodModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    function openSettingsModal() {
+      settingsModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeSettingsModal() {
+      settingsModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    modalBackdrop.addEventListener('click', closeAddFoodModal);
+    closeModal.addEventListener('click', closeAddFoodModal);
+    settingsBackdrop.addEventListener('click', closeSettingsModal);
+    closeSettings.addEventListener('click', closeSettingsModal);
+    
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!addFoodModal.classList.contains('hidden')) closeAddFoodModal();
+        if (!settingsModal.classList.contains('hidden')) closeSettingsModal();
+      }
+    });
+    
+    // Settings button in header (we'll add one to the calorie card)
+    const calorieCard = document.querySelector('.bg-fitia-card.rounded-3xl');
+    calorieCard.addEventListener('click', (e) => {
+      if (e.target.closest('.w-8.h-8')) {
+        openSettingsModal();
+      }
+    });
+    
+    // Date navigation (mock)
+    const dateLabel = document.getElementById('dateLabel');
+    const dayLabel = document.getElementById('dayLabel');
+    const dates = [
+      { day: 'Domingo, 8 Dic', date: '8 de Diciembre' },
+      { day: 'Lunes, 9 Dic', date: '9 de Diciembre' },
+      { day: 'Martes, 10 Dic', date: '10 de Diciembre' },
+      { day: 'Miércoles, 11 Dic', date: '11 de Diciembre' },
+      { day: 'Jueves, 12 Dic', date: '12 de Diciembre' },
+      { day: 'Viernes, 13 Dic', date: '13 de Diciembre' },
+      { day: 'Sábado, 14 Dic', date: '14 de Diciembre' }
+    ];
+    let currentDateIndex = 1;
+    
+    document.querySelector('#dateNav button:first-child').addEventListener('click', () => {
+      currentDateIndex = (currentDateIndex - 1 + dates.length) % dates.length;
+      updateDateDisplay();
+    });
+    
+    document.querySelector('#dateNav button:last-child').addEventListener('click', () => {
+      currentDateIndex = (currentDateIndex + 1) % dates.length;
+      updateDateDisplay();
+    });
+    
+    function updateDateDisplay() {
+      dateLabel.textContent = dates[currentDateIndex].date;
+      dayLabel.textContent = dates[currentDateIndex].day;
+    }
+    
+    // Bottom navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.querySelector('.nav-icon').style.stroke = '#94A3B8';
+          b.querySelector('.nav-label').style.color = '#94A3B8';
+        });
+        btn.querySelector('.nav-icon').style.stroke = '#10B981';
+        btn.querySelector('.nav-label').style.color = '#10B981';
+      });
+    });
+    
+    // Voice button animation (mock)
+    const voiceBtn = document.getElementById('voiceBtn');
+    const micIcon = document.getElementById('micIcon');
+    const voiceStatus = document.getElementById('voiceStatus');
+    let listening = false;
+    
+    voiceBtn.addEventListener('click', () => {
+      listening = !listening;
+      if (listening) {
+        voiceBtn.classList.remove('gradient-emerald');
+        voiceBtn.classList.add('gradient-carbs');
+        micIcon.innerHTML = '<rect x="6" y="4" width="12" height="16" rx="3" fill="white"></rect>';
+        voiceStatus.textContent = 'Escuchando...';
+      } else {
+        voiceBtn.classList.remove('gradient-carbs');
+        voiceBtn.classList.add('gradient-emerald');
+        micIcon.innerHTML = '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line><line x1="8" y1="19" x2="8" y2="22"></line><line x1="16" y1="19" x2="16" y2="22"></line>';
+        voiceStatus.textContent = 'Toca para empezar a hablar';
+      }
+    });
+    
+    // Animate calorie ring on load
+    setTimeout(() => {
+      const ring = document.getElementById('calorieRing');
+      ring.style.strokeDashoffset = '83'; // ~68% progress
+    }, 300);
+    
+    // Add stagger animation to meal rows
+    document.querySelectorAll('.meal-row').forEach((row, i) => {
+      row.style.animationDelay = `${0.2 + i * 0.05}s`;
+      row.classList.add('animate-slide-up');
+    });
+    
+    // Prevent zoom on input focus on iOS
+    document.addEventListener('touchstart', () => {}, { passive: true });
+    
+    console.log('%c Fitcar Mockup - Estilo Fitia ', 'background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: bold;');
+    console.log('Interacciones disponibles:');
+    console.log('- Navegación de fechas (flechas)');
+    console.log('- Botón + central (FAB) con menú de acciones');
+    console.log('- Botones rápidos de comida por comida');
+    console.log('- Botones + en cada sección de comida');
+    console.log('- Modal "Agregar comida" con 4 tabs (Foto, Voz, Código, Buscar)');
+    console.log('- Modal Ajustes (clic en icono sol del anillo de calorías)');
+    console.log('- Navegación inferior');
+    console.log('- Animaciones de entrada escalonadas');
+  </script>
+</body>
+</html>

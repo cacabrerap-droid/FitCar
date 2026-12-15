@@ -1,28 +1,50 @@
+import { cn } from '../ui/utils';
+
 interface MacroBarProps {
   label: string;
   value: number;
   goal: number;
   color: 'emerald' | 'protein' | 'carbs' | 'fat';
   unit?: string;
+  showPercentage?: boolean;
+  compact?: boolean;
 }
 
-const COLORS: Record<string, string> = {
-  emerald: 'bg-emerald-50 dark:bg-emerald-900/300',
-  protein: 'bg-blue-50 dark:bg-blue-900/300',
-  carbs: 'bg-orange-50 dark:bg-orange-900/300',
-  fat: 'bg-amber-50 dark:bg-amber-900/300',
+const COLOR_CLASSES: Record<string, { bg: string; bar: string; text: string }> = {
+  emerald: { bg: 'bg-emerald-50', bar: 'bg-emerald-500', text: 'text-emerald-700' },
+  protein: { bg: 'bg-blue-50', bar: 'bg-blue-500', text: 'text-blue-700' },
+  carbs: { bg: 'bg-orange-50', bar: 'bg-orange-500', text: 'text-orange-700' },
+  fat: { bg: 'bg-amber-50', bar: 'bg-amber-500', text: 'text-amber-700' },
 };
 
-export default function MacroBar({ label, value, goal, color, unit = 'g' }: MacroBarProps) {
+export default function MacroBar({ 
+  label, 
+  value, 
+  goal, 
+  color, 
+  unit = 'g',
+  showPercentage = true,
+  compact = false 
+}: MacroBarProps) {
   const pct = goal > 0 ? Math.min(value / goal, 1) : 0;
+  const colors = COLOR_CLASSES[color];
+
   return (
-    <div className="w-full">
-      <div className="flex justify-between mb-1">
-        <span className="text-sm text-slate-600 dark:text-slate-400 dark:text-slate-500">{label}</span>
-        <span className="text-sm font-semibold text-slate-900 dark:text-slate-50">{value}{unit} / {goal}{unit}</span>
+    <div className={cn('w-full', compact && 'space-y-1.5', !compact && 'space-y-2')}>
+      <div className="flex items-center justify-between">
+        <span className={cn('text-xs font-semibold uppercase tracking-wider', colors.text)}>
+          {label}
+        </span>
+        <span className="text-sm font-bold text-slate-900">
+          {value.toLocaleString('es-ES')}{unit} / {goal.toLocaleString('es-ES')}{unit}
+          {showPercentage && ` (${Math.round(pct * 100)}%)`}
+        </span>
       </div>
-      <div className="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700/50">
-        <div className={`h-full ${COLORS[color]} rounded-full transition-all duration-500`} style={{ width: `${pct * 100}%` }} />
+      <div className={cn('w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/50', compact && 'h-1.5')}>
+        <div
+          className={cn(colors.bar, 'h-full rounded-full transition-all duration-1000 ease-out')}
+          style={{ width: `${pct * 100}%` }}
+        />
       </div>
     </div>
   );

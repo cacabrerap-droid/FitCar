@@ -15,6 +15,10 @@ class GeminiService {
     this.apiKey = key;
   }
 
+  getApiKey(): string {
+    return this.apiKey;
+  }
+
   private async post(parts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }>): Promise<string> {
     if (!this.apiKey) {
       throw new Error('Falta la API Key de Gemini. Configúrala en Ajustes.');

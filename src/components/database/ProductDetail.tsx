@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Trash2, Edit2 } from 'lucide-react';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { storageService } from '../../services/storageService';
-import type { SavedProduct, FoodItem, MealKey } from '../../types';
+import { cn } from '../ui/utils';
+import type { FoodItem, MealKey, MacroNutrients } from '../../types';
 
 interface ProductDetailProps {
   productId: string;
@@ -11,38 +12,26 @@ interface ProductDetailProps {
   onAddToMeal: (key: MealKey, item: FoodItem) => void;
 }
 
-const MACRO_LABELS: Array<{ label: string; key: keyof SavedProduct['macrosPer100g']; color: string; unit: string }> = [
-  { label: 'Kcal', key: 'calories', color: 'emerald', unit: '' },
-  { label: 'Proteína', key: 'protein', color: 'protein', unit: 'g' },
-  { label: 'Carbos', key: 'carbs', color: 'carbs', unit: 'g' },
-  { label: 'Grasas', key: 'fat', color: 'fat', unit: 'g' },
+const MACRO_DISPLAY: Array<{ key: keyof MacroNutrients; label: string; color: string; bg: string; unit: string }> = [
+  { key: 'calories', label: 'Kcal', color: 'text-emerald-700', bg: 'bg-emerald-50', unit: '' },
+  { key: 'protein', label: 'Proteína', color: 'text-blue-700', bg: 'bg-blue-50', unit: 'g' },
+  { key: 'carbs', label: 'Carbos', color: 'text-orange-700', bg: 'bg-orange-50', unit: 'g' },
+  { key: 'fat', label: 'Grasas', color: 'text-amber-700', bg: 'bg-amber-50', unit: 'g' },
 ];
 
-const DETAIL_LABELS: Array<{ label: string; key: keyof SavedProduct['macrosPer100g']; unit: string }> = [
-  { label: 'Fibra', key: 'fiber', unit: 'g' },
-  { label: 'Azúcares', key: 'sugar', unit: 'g' },
-  { label: 'Sodio', key: 'sodium', unit: 'mg' },
-  { label: 'Grasas sat.', key: 'saturatedFat', unit: 'g' },
+const DETAIL_MACROS: Array<{ key: keyof MacroNutrients; label: string; unit: string }> = [
+  { key: 'fiber', label: 'Fibra', unit: 'g' },
+  { key: 'sugar', label: 'Azúcares', unit: 'g' },
+  { key: 'sodium', label: 'Sodio', unit: 'mg' },
+  { key: 'saturatedFat', label: 'Grasas sat.', unit: 'g' },
 ];
-
-const colorClass = (color: string) => {
-  switch (color) {
-    case 'emerald':
-      return 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-100 text-emerald-700';
-    case 'protein':
-      return 'bg-blue-50 dark:bg-blue-900/30 border-blue-100 text-blue-700';
-    case 'carbs':
-      return 'bg-orange-50 dark:bg-orange-900/30 border-orange-100 text-orange-700';
-    default:
-      return 'bg-amber-50 dark:bg-amber-900/30 border-amber-100 text-amber-700';
-  }
-};
 
 export default function ProductDetail({ productId, onClose, onAddToMeal }: ProductDetailProps) {
   const products = storageService.getProducts();
   const product = products.find((p) => p.id === productId);
   const [showDetail, setShowDetail] = useState(false);
   const [grams, setGrams] = useState(100);
+  const [showActions, setShowActions] = useState(false);
 
   if (!product) return null;
 
@@ -69,75 +58,156 @@ export default function ProductDetail({ productId, onClose, onAddToMeal }: Produ
     onAddToMeal(key, item);
   };
 
+  const getSourceLabel = (source: string) => {
+    switch (source) {
+      case 'barcode': return 'Escaneado';
+      case 'ai_photo': return 'Foto IA';
+      case 'ai_text': return 'Voz IA';
+      case 'manual': return 'Manual';
+      case 'recipe': return 'Receta';
+      default: return source;
+    }
+  };
+
   return (
-    <Card className="p-4">
-      <div className="flex items-center justify-between mb-4">
-        <Button variant="outline" size="sm" onClick={onClose} className="w-8 h-8 p-0">
-          <ChevronLeft className="w-4 h-4" />
-        </Button>
-        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-50 flex-1">{product.name}</h2>
-        <span className="text-xs text-slate-400 dark:text-slate-500">{product.source}</span>
+    <Card variant="elevated" padding="lg" radius="3xl" className="animate-slide-up">
+      <div className="flex items-center justify-between mb-6">
+        <button onClick={onClose} className="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 active:scale-95 transition-all" aria-label="Volver">
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <h2 className="text-lg font-bold text-slate-900 flex-1 text-center">{product.name}</h2>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+            {getSourceLabel(product.source)}
+          </span>
+          <button
+            onClick={() => setShowActions(!showActions)}
+            className="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 active:scale-95 transition-all"
+            aria-label="Más opciones"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 mb-4">
-        {MACRO_LABELS.map(({ label, key, color, unit }) => {
-          const cls = 'rounded-2xl p-3 border border-slate-100 dark:border-slate-700 ' + colorClass(color);
-          return (
-            <div key={label} className={cls}>
-              <div className="text-xs text-slate-500 dark:text-slate-500 uppercase tracking-wider">{label}</div>
-              <div className="text-xl font-bold text-slate-900 dark:text-slate-50">
-                {scaled[key]}{unit}
-              </div>
+      {showActions && (
+        <div className="fixed inset-0 z-50 bg-black/30" onClick={() => setShowActions(false)}>
+          <div className="absolute bottom-0 left-0 right-0 bg-white rounded-t-4xl p-4 animate-slide-up" style={{ zIndex: 100 }}>
+            <div className="space-y-2">
+              <button className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left text-slate-700 hover:bg-slate-50" onClick={() => { setShowActions(false); }}>
+                <Edit2 className="w-5 h-5" />
+                Editar producto
+              </button>
+              <button className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left text-red-600 hover:bg-red-50" onClick={() => { if (confirm('¿Eliminar este producto?')) { storageService.deleteProduct(product.id); onClose(); } }}>
+                <Trash2 className="w-5 h-5" />
+                Eliminar de mi base de datos
+              </button>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="flex items-center gap-2 mb-4">
-        <span className="text-sm text-slate-500 dark:text-slate-500">Gramos</span>
-        <input
-          type="number"
-          value={grams}
-          onChange={(e) => setGrams(Math.max(1, Number(e.target.value) || 1))}
-          className="w-20 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 text-center text-slate-900 dark:text-slate-50 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-        />
-        <span className="text-xs text-slate-400 dark:text-slate-500">g</span>
-      </div>
-
-      <button
-        onClick={() => setShowDetail(!showDetail)}
-        className="flex items-center gap-2 w-full py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-600 dark:text-slate-400 dark:text-slate-500 hover:bg-slate-50 dark:bg-slate-800 transition-colors"
-      >
-        <span className={`w-4 h-4 ${showDetail ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}`}>
-          {showDetail ? '▲' : '▼'}
-        </span>
-        <span>{showDetail ? 'Ocultar detalle nutricional' : 'Ver detalle nutricional completo'}</span>
-      </button>
-
-      {showDetail && (
-        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 space-y-2">
-          <div className="grid grid-cols-2 gap-2">
-            {DETAIL_LABELS.map(({ label, key, unit }) => (
-              <div key={label} className="text-xs">
-                <div className="text-slate-500 dark:text-slate-500 uppercase tracking-wider">{label}</div>
-                <div className="text-slate-800 dark:text-slate-200">
-                  {typeof m[key] === 'number' ? m[key].toFixed(1) : '—'} {unit}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-xs text-slate-500 dark:text-slate-500">
-            Porción: {product.servingSize} · Fuente: {product.source}
           </div>
         </div>
       )}
 
-      <div className="mt-4 space-y-2">
-        <Button variant="emerald" fullWidth onClick={() => addToMeal('lunch')}>
-          Agregar al almuerzo ({grams} g)
+      <div className="grid grid-cols-2 gap-3 mb-6">
+        {MACRO_DISPLAY.map(({ key, label, color, bg, unit }) => (
+          <div key={key} className={`rounded-2xl p-4 border border-slate-100 ${bg} ${color}`}>
+            <div className="text-xs font-semibold uppercase tracking-wider mb-1">{label}</div>
+            <div className="text-2xl font-extrabold text-slate-900">
+              {scaled[key]}{unit}
+            </div>
+            <div className="text-xs text-slate-500 mt-1">por {grams}g</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mb-6">
+        <label className="block text-sm font-medium text-slate-600 mb-2">Cantidad</label>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setGrams(Math.max(1, grams - 1))}
+            className="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center font-bold text-xl"
+            aria-label="Disminuir gramos"
+          >
+            −
+          </button>
+          <input
+            type="number"
+            value={grams}
+            onChange={(e) => setGrams(Math.max(1, parseInt(e.target.value) || 1))}
+            className="flex-1 h-12 rounded-xl border border-slate-200 bg-white px-4 text-center text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            min="1"
+            max="5000"
+          />
+          <span className="text-slate-500 font-medium">g</span>
+          <button
+            onClick={() => setGrams(grams + 1)}
+            className="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center font-bold text-xl"
+            aria-label="Aumentar gramos"
+          >
+            +
+          </button>
+        </div>
+        <div className="flex gap-2 mt-3">
+          {[25, 50, 100, 150, 200].map((g) => (
+            <button
+              key={g}
+              onClick={() => setGrams(g)}
+              className={cn('px-3 py-1.5 rounded-xl text-xs font-medium transition-colors', grams === g ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')}
+            >
+              {g}g
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mb-6">
+        <button
+          onClick={() => setShowDetail(!showDetail)}
+          className="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-100 bg-white hover:bg-slate-50 transition-colors"
+        >
+          <span className="text-sm font-medium text-slate-600 flex items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+            Ver detalle nutricional completo
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={cn('transition-transform', showDetail && 'rotate-180')}>
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        {showDetail && (
+          <div className="mt-3 pt-3 border-t border-slate-100 animate-slide-up">
+            <div className="grid grid-cols-2 gap-3">
+              {DETAIL_MACROS.map(({ key, label, unit }) => (
+                <div key={key} className="p-3 rounded-xl bg-slate-50">
+                  <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">{label}</div>
+                  <div className="text-lg font-bold text-slate-900 mt-0.5">
+                    {typeof m[key] === 'number' ? `${m[key]!.toFixed(1)} ${unit}` : '—'}
+                  </div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">por 100g</div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 p-3 rounded-xl bg-slate-50 text-xs text-slate-500">
+              <p>Porción de referencia: {product.servingSize}</p>
+              <p className="mt-1">Fuente: {getSourceLabel(product.source)}</p>
+              {product.barcode && <p className="mt-1">Código: {product.barcode}</p>}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <Button variant="emerald" size="lg" fullWidth onClick={() => addToMeal('lunch')}>
+          Agregar al almuerzo ({grams}g)
         </Button>
-        <Button variant="outline" size="sm" fullWidth onClick={() => addToMeal('dinner')}>
-          Agregar a la cena ({grams} g)
+        <Button variant="outline" size="md" fullWidth onClick={() => addToMeal('dinner')}>
+          Agregar a la cena ({grams}g)
         </Button>
       </div>
     </Card>

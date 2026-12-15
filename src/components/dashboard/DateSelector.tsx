@@ -1,36 +1,59 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '../ui/Button';
+import { IconButton } from '../ui/Button';
 
 interface DateSelectorProps {
   date: string;
   onChange: (date: string) => void;
+  minDate?: string;
+  maxDate?: string;
 }
 
-const dayNames: Record<string, string> = {
-  Sun: 'Dom', Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb',
-};
-
-export default function DateSelector({ date, onChange }: DateSelectorProps) {
+export default function DateSelector({ date, onChange, minDate, maxDate }: DateSelectorProps) {
   const d = new Date(date + 'T00:00:00');
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  
   const shift = (days: number) => {
     const next = new Date(d);
     next.setDate(d.getDate() + days);
-    onChange(next.toISOString().slice(0, 10));
+    const nextStr = next.toISOString().slice(0, 10);
+    
+    if (minDate && nextStr < minDate) return;
+    if (maxDate && nextStr > maxDate) return;
+    
+    onChange(nextStr);
   };
-  const label = `${dayNames[d.toDateString().slice(0, 3) || 'Sun']}, ${d.getDate()} de ${d.toLocaleString('es-ES', { month: 'short' })}`;
+
+  const isToday = d.getTime() === today.getTime();
+  const dayName = d.toLocaleDateString('es-ES', { weekday: 'short' });
+  const dayNum = d.getDate();
+  const monthName = d.toLocaleDateString('es-ES', { month: 'short' });
 
   return (
     <div className="flex items-center justify-between px-2">
-      <Button variant="outline" size="sm" onClick={() => shift(-1)} className="w-9 h-9 p-0">
-        <ChevronLeft className="w-4 h-4" />
-      </Button>
-      <div className="flex-1 px-2">
-        <span className="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-wider">{label}</span>
-        <span className="block text-lg font-bold text-slate-900 dark:text-slate-50">{date}</span>
+      <IconButton variant="default" size="sm" onClick={() => shift(-1)} aria-label="Día anterior" disabled={minDate && date <= minDate}>
+        <ChevronLeft className="w-5 h-5" />
+      </IconButton>
+      
+      <div className="flex-1 px-2 text-center">
+        <div className="flex items-center justify-center gap-1.5">
+          <span className="text-xs font-medium text-slate-400 uppercase tracking-wider capitalize">
+            {dayName === 'jue' ? 'jue.' : dayName === 'sáb' ? 'sáb.' : dayName === 'dom' ? 'dom.' : dayName}
+          </span>
+          <span className="text-lg font-bold text-slate-900">{dayNum}</span>
+          <span className="text-sm font-medium text-slate-500 capitalize">{monthName}</span>
+        </div>
+        {isToday && (
+          <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Hoy
+          </span>
+        )}
       </div>
-      <Button variant="outline" size="sm" onClick={() => shift(1)} className="w-9 h-9 p-0">
-        <ChevronRight className="w-4 h-4" />
-      </Button>
+      
+      <IconButton variant="default" size="sm" onClick={() => shift(1)} aria-label="Día siguiente" disabled={maxDate && date >= maxDate}>
+        <ChevronRight className="w-5 h-5" />
+      </IconButton>
     </div>
   );
 }
