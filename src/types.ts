@@ -84,7 +84,7 @@ export interface AIAnalysis {
   notes?: string;
 }
 
-export type Page = 'home' | 'database' | 'settings' | 'review' | 'product';
+export type Page = 'home' | 'voice' | 'social' | 'progress' | 'coach' | 'database' | 'settings' | 'review' | 'product';
 
 export interface MacroTotals {
   calories: number;

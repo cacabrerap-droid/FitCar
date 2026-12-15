@@ -30,7 +30,7 @@ export default function ReviewConfirmation({ analysis, product, onConfirm, onClo
 
   useEffect(() => {
     const ing: AIIngredient[] = analysis?.ingredients?.map((i, idx) => ({ ...i, id: `ing_${idx}` })) || [];
-    
+
     if (product && ing.length === 0) {
       const m: MacroNutrients = product.macrosPer100g || {};
       ing.push({
@@ -88,9 +88,9 @@ export default function ReviewConfirmation({ analysis, product, onConfirm, onClo
       source: analysis ? 'ai_photo' : 'manual',
       createdAt: now,
     }));
-    
+
     foodItems.forEach((f) => addItem(mealKey, f));
-    
+
     if (saveToDb) {
       foodItems.forEach((f) => {
         storageService.saveProduct({
@@ -113,14 +113,14 @@ export default function ReviewConfirmation({ analysis, product, onConfirm, onClo
   return (
     <Card variant="elevated" padding="lg" radius="3xl" className="animate-scale-in">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-semibold text-slate-900">Revisar antes de guardar</h3>
-        <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">
+        <h3 className="font-semibold text-white">Revisar antes de guardar</h3>
+        <span className="text-xs font-bold text-gold bg-gold/20 px-2 py-1 rounded-full">
           {totals.calories.toLocaleString('es-ES')} kcal
         </span>
       </div>
 
       <div className="mb-4">
-        <label className="block text-xs font-medium text-slate-600 mb-2">Momento del día</label>
+        <label className="block text-xs font-medium text-gray-400 mb-2">Momento del día</label>
         <div className="grid grid-cols-4 gap-2">
           {MEAL_OPTIONS.map((m) => (
             <button
@@ -129,8 +129,8 @@ export default function ReviewConfirmation({ analysis, product, onConfirm, onClo
               className={cn(
                 'flex flex-col items-center gap-1.5 px-3 py-3 rounded-2xl border-2 transition-all',
                 mealKey === m.key
-                  ? `border-${m.color}-500 bg-${m.color}-50 text-${m.color}-700`
-                  : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                  ? `border-${m.color}-500 bg-${m.color}-500/20 text-${m.color}-400`
+                  : 'border-border/50 text-gray-400 hover:border-border hover:bg-surface'
               )}
             >
               <span className="text-xl">{m.icon}</span>
@@ -142,7 +142,7 @@ export default function ReviewConfirmation({ analysis, product, onConfirm, onClo
 
       <div className="space-y-2 mb-4 max-h-[280px] overflow-y-auto pr-1">
         {items.length === 0 ? (
-          <div className="text-center py-6 text-slate-400 text-sm">
+          <div className="text-center py-6 text-gray-400 text-sm">
             No hay ingredientes para revisar
           </div>
         ) : (
@@ -155,43 +155,43 @@ export default function ReviewConfirmation({ analysis, product, onConfirm, onClo
             />
           ))
         )}
-        
+
         {items.length > 0 && (
-          <Button variant="outline" size="sm" onClick={addIngredient} className="w-full justify-center">
+          <Button variant="outline" size="sm" onClick={addIngredient} className="w-full justify-center border-border/50 hover:bg-surface-hover">
             <Plus className="w-4 h-4 mr-1" /> Agregar otro ingrediente
           </Button>
         )}
       </div>
 
-      <div className="flex items-center gap-3 mb-4 p-3 rounded-2xl bg-slate-50">
+      <div className="flex items-center gap-3 mb-4 p-3 rounded-2xl bg-surface">
         <input
           id="save-db"
           type="checkbox"
           checked={saveToDb}
           onChange={() => setSaveToDb(!saveToDb)}
-          className="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 focus:ring-2"
+          className="w-5 h-5 rounded border-border text-gold focus:ring-gold/30 focus:ring-2"
         />
-        <label htmlFor="save-db" className="text-sm text-slate-700 cursor-pointer flex-1">
+        <label htmlFor="save-db" className="text-sm text-gray-300 cursor-pointer flex-1">
           Guardar también en «Mis alimentos y productos»
         </label>
       </div>
 
-      <div className="mb-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+      <div className="mb-4 p-4 rounded-2xl bg-gold/10 border border-gold/20">
         <div className="flex justify-between text-sm mb-2">
-          <span className="text-slate-600">Total esta comida</span>
-          <span className="font-bold text-slate-900">{totals.calories.toLocaleString('es-ES')} kcal</span>
+          <span className="text-gray-400">Total esta comida</span>
+          <span className="font-bold text-white">{totals.calories.toLocaleString('es-ES')} kcal</span>
         </div>
         <div className="flex justify-between text-sm">
-          <span className="text-slate-600">Calorías restantes del día</span>
-          <span className="font-bold text-emerald-600">{remainingCalories.toLocaleString('es-ES')} kcal</span>
+          <span className="text-gray-400">Calorías restantes del día</span>
+          <span className="font-bold text-gold">{remainingCalories.toLocaleString('es-ES')} kcal</span>
         </div>
-        <div className="mt-2 h-1.5 bg-emerald-100 rounded-full overflow-hidden">
-          <div className="h-full gradient-emerald rounded-full transition-all" style={{ width: `${goals.calories > 0 ? Math.min((dailyTotals.calories + totals.calories) / goals.calories, 1) : 0}%` }} />
+        <div className="mt-2 h-1.5 bg-surface rounded-full overflow-hidden">
+          <div className="h-full gradient-gold rounded-full transition-all" style={{ width: `${goals.calories > 0 ? Math.min((dailyTotals.calories + totals.calories) / goals.calories, 1) : 0}%` }} />
         </div>
       </div>
 
       <div className="flex gap-2">
-        <Button variant="outline" size="lg" fullWidth onClick={onClose}>
+        <Button variant="outline" size="lg" fullWidth onClick={onClose} className="border-border/50 hover:bg-surface-hover">
           Cancelar
         </Button>
         <Button variant="emerald" size="lg" fullWidth onClick={confirm} disabled={items.length === 0}>
@@ -234,28 +234,28 @@ function ReviewItemRow({ item, onUpdateGrams, onRemove }: ReviewItemRowProps) {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 p-3 shadow-card flex items-center gap-3 animate-slide-up">
-      <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center flex-shrink-0">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <div className="bg-card rounded-2xl border border-border/50 p-3 shadow-card flex items-center gap-3 animate-slide-up">
+      <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center flex-shrink-0">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#26262B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
         </svg>
       </div>
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-medium text-slate-900 truncate pr-2">{item.name}</p>
-          <span className="text-sm font-semibold text-emerald-600 whitespace-nowrap">
+          <p className="font-medium text-white truncate pr-2">{item.name}</p>
+          <span className="text-sm font-semibold text-gold whitespace-nowrap">
             {item.calories.toLocaleString('es-ES')} kcal
           </span>
         </div>
         <div className="flex items-center gap-2 mt-1 flex-wrap">
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-gray-400">
             {item.grams.toLocaleString('es-ES')} g
           </span>
           <div className="flex items-center gap-1">
-            {item.protein > 0 && <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded-full">{item.protein}g P</span>}
-            {item.carbs > 0 && <span className="text-[10px] font-semibold text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded-full">{item.carbs}g C</span>}
-            {item.fat > 0 && <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-full">{item.fat}g G</span>}
+            {item.protein > 0 && <span className="text-[10px] font-semibold text-blue-400 bg-blue-500/20 px-1.5 py-0.5 rounded-full">{item.protein}g P</span>}
+            {item.carbs > 0 && <span className="text-[10px] font-semibold text-orange-400 bg-orange-500/20 px-1.5 py-0.5 rounded-full">{item.carbs}g C</span>}
+            {item.fat > 0 && <span className="text-[10px] font-semibold text-amber-400 bg-amber-500/20 px-1.5 py-0.5 rounded-full">{item.fat}g G</span>}
           </div>
         </div>
       </div>
@@ -264,7 +264,7 @@ function ReviewItemRow({ item, onUpdateGrams, onRemove }: ReviewItemRowProps) {
         <div className="relative">
           <button
             onClick={() => setIsEditing(true)}
-            className="w-20 h-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-sm font-medium text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition-colors"
+            className="w-20 h-9 rounded-xl bg-surface border border-border flex items-center justify-center text-sm font-medium text-gray-300 hover:bg-surface-hover active:bg-border transition-colors"
             aria-label={`Editar gramos de ${item.name}`}
           >
             {isEditing ? (
@@ -275,7 +275,7 @@ function ReviewItemRow({ item, onUpdateGrams, onRemove }: ReviewItemRowProps) {
                 onChange={(e) => setGrams(Math.max(0, parseFloat(e.target.value) || 0))}
                 onBlur={handleSubmit}
                 onKeyDown={handleKeyDown}
-                className="w-full h-full bg-transparent text-center text-sm font-medium text-slate-900 focus:outline-none"
+                className="w-full h-full bg-transparent text-center text-sm font-medium text-white focus:outline-none"
                 step="1"
                 min="0"
                 autoComplete="off"
@@ -287,7 +287,7 @@ function ReviewItemRow({ item, onUpdateGrams, onRemove }: ReviewItemRowProps) {
         </div>
         <button
           onClick={onRemove}
-          className="p-2 rounded-xl bg-red-50 text-red-500 hover:bg-red-100 active:bg-red-200 transition-colors"
+          className="p-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 active:bg-red-500/30 transition-colors"
           aria-label={`Eliminar ${item.name}`}
         >
           <Trash2 className="w-5 h-5" />

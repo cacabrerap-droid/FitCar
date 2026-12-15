@@ -13,10 +13,10 @@ interface ProductDetailProps {
 }
 
 const MACRO_DISPLAY: Array<{ key: keyof MacroNutrients; label: string; color: string; bg: string; unit: string }> = [
-  { key: 'calories', label: 'Kcal', color: 'text-emerald-700', bg: 'bg-emerald-50', unit: '' },
-  { key: 'protein', label: 'Proteína', color: 'text-blue-700', bg: 'bg-blue-50', unit: 'g' },
-  { key: 'carbs', label: 'Carbos', color: 'text-orange-700', bg: 'bg-orange-50', unit: 'g' },
-  { key: 'fat', label: 'Grasas', color: 'text-amber-700', bg: 'bg-amber-50', unit: 'g' },
+  { key: 'calories', label: 'Kcal', color: 'text-emerald-400', bg: 'bg-emerald-500/20', unit: '' },
+  { key: 'protein', label: 'Proteína', color: 'text-blue-400', bg: 'bg-blue-500/20', unit: 'g' },
+  { key: 'carbs', label: 'Carbos', color: 'text-orange-400', bg: 'bg-orange-500/20', unit: 'g' },
+  { key: 'fat', label: 'Grasas', color: 'text-amber-400', bg: 'bg-amber-500/20', unit: 'g' },
 ];
 
 const DETAIL_MACROS: Array<{ key: keyof MacroNutrients; label: string; unit: string }> = [
@@ -72,17 +72,17 @@ export default function ProductDetail({ productId, onClose, onAddToMeal }: Produ
   return (
     <Card variant="elevated" padding="lg" radius="3xl" className="animate-slide-up">
       <div className="flex items-center justify-between mb-6">
-        <button onClick={onClose} className="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 active:scale-95 transition-all" aria-label="Volver">
+        <button onClick={onClose} className="p-2 rounded-xl bg-surface text-gray-400 hover:bg-surface-hover active:scale-95 transition-all" aria-label="Volver">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h2 className="text-lg font-bold text-slate-900 flex-1 text-center">{product.name}</h2>
+        <h2 className="text-lg font-bold text-white flex-1 text-center">{product.name}</h2>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+          <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-surface text-gray-400">
             {getSourceLabel(product.source)}
           </span>
           <button
             onClick={() => setShowActions(!showActions)}
-            className="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 active:scale-95 transition-all"
+            className="p-2 rounded-xl bg-surface text-gray-400 hover:bg-surface-hover active:scale-95 transition-all"
             aria-label="Más opciones"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -95,14 +95,14 @@ export default function ProductDetail({ productId, onClose, onAddToMeal }: Produ
       </div>
 
       {showActions && (
-        <div className="fixed inset-0 z-50 bg-black/30" onClick={() => setShowActions(false)}>
-          <div className="absolute bottom-0 left-0 right-0 bg-white rounded-t-4xl p-4 animate-slide-up" style={{ zIndex: 100 }}>
+        <div className="fixed inset-0 z-50 bg-black/50" onClick={() => setShowActions(false)}>
+          <div className="absolute bottom-0 left-0 right-0 bg-card rounded-t-4xl p-4 animate-slide-up border-t border-border" style={{ zIndex: 100 }}>
             <div className="space-y-2">
-              <button className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left text-slate-700 hover:bg-slate-50" onClick={() => { setShowActions(false); }}>
+              <button className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left text-gray-300 hover:bg-surface-hover" onClick={() => { setShowActions(false); }}>
                 <Edit2 className="w-5 h-5" />
                 Editar producto
               </button>
-              <button className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left text-red-600 hover:bg-red-50" onClick={() => { if (confirm('¿Eliminar este producto?')) { storageService.deleteProduct(product.id); onClose(); } }}>
+              <button className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left text-red-400 hover:bg-red-500/10" onClick={() => { if (confirm('¿Eliminar este producto?')) { storageService.deleteProduct(product.id); onClose(); } }}>
                 <Trash2 className="w-5 h-5" />
                 Eliminar de mi base de datos
               </button>
@@ -113,22 +113,22 @@ export default function ProductDetail({ productId, onClose, onAddToMeal }: Produ
 
       <div className="grid grid-cols-2 gap-3 mb-6">
         {MACRO_DISPLAY.map(({ key, label, color, bg, unit }) => (
-          <div key={key} className={`rounded-2xl p-4 border border-slate-100 ${bg} ${color}`}>
-            <div className="text-xs font-semibold uppercase tracking-wider mb-1">{label}</div>
-            <div className="text-2xl font-extrabold text-slate-900">
+          <div key={key} className={`rounded-2xl p-4 border border-border/50 ${bg} ${color}`}>
+            <div className="text-xs font-semibold uppercase tracking-wider mb-1 text-gray-400">{label}</div>
+            <div className="text-2xl font-extrabold text-white">
               {scaled[key]}{unit}
             </div>
-            <div className="text-xs text-slate-500 mt-1">por {grams}g</div>
+            <div className="text-xs text-gray-500 mt-1">por {grams}g</div>
           </div>
         ))}
       </div>
 
       <div className="mb-6">
-        <label className="block text-sm font-medium text-slate-600 mb-2">Cantidad</label>
+        <label className="block text-sm font-medium text-gray-400 mb-2">Cantidad</label>
         <div className="flex items-center gap-3">
           <button
             onClick={() => setGrams(Math.max(1, grams - 1))}
-            className="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center font-bold text-xl"
+            className="w-12 h-12 rounded-xl bg-surface text-gray-400 hover:bg-surface-hover flex items-center justify-center font-bold text-xl"
             aria-label="Disminuir gramos"
           >
             −
@@ -137,14 +137,14 @@ export default function ProductDetail({ productId, onClose, onAddToMeal }: Produ
             type="number"
             value={grams}
             onChange={(e) => setGrams(Math.max(1, parseInt(e.target.value) || 1))}
-            className="flex-1 h-12 rounded-xl border border-slate-200 bg-white px-4 text-center text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            className="flex-1 h-12 rounded-xl border border-border bg-surface px-4 text-center text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold"
             min="1"
             max="5000"
           />
-          <span className="text-slate-500 font-medium">g</span>
+          <span className="text-gray-400 font-medium">g</span>
           <button
             onClick={() => setGrams(grams + 1)}
-            className="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center font-bold text-xl"
+            className="w-12 h-12 rounded-xl bg-surface text-gray-400 hover:bg-surface-hover flex items-center justify-center font-bold text-xl"
             aria-label="Aumentar gramos"
           >
             +
@@ -155,7 +155,7 @@ export default function ProductDetail({ productId, onClose, onAddToMeal }: Produ
             <button
               key={g}
               onClick={() => setGrams(g)}
-              className={cn('px-3 py-1.5 rounded-xl text-xs font-medium transition-colors', grams === g ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')}
+              className={cn('px-3 py-1.5 rounded-xl text-xs font-medium transition-colors', grams === g ? 'bg-gold text-bg' : 'bg-surface text-gray-400 hover:bg-surface-hover')}
             >
               {g}g
             </button>
@@ -166,34 +166,34 @@ export default function ProductDetail({ productId, onClose, onAddToMeal }: Produ
       <div className="mb-6">
         <button
           onClick={() => setShowDetail(!showDetail)}
-          className="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-100 bg-white hover:bg-slate-50 transition-colors"
+          className="w-full flex items-center justify-between p-3 rounded-2xl border border-border/50 bg-card hover:bg-surface-hover transition-colors"
         >
-          <span className="text-sm font-medium text-slate-600 flex items-center gap-2">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <span className="text-sm font-medium text-gray-400 flex items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26262B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M12 6v6l4 2"></path>
             </svg>
             Ver detalle nutricional completo
           </span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={cn('transition-transform', showDetail && 'rotate-180')}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26262B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={cn('transition-transform', showDetail && 'rotate-180')}>
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
 
         {showDetail && (
-          <div className="mt-3 pt-3 border-t border-slate-100 animate-slide-up">
+          <div className="mt-3 pt-3 border-t border-border/50 animate-slide-up">
             <div className="grid grid-cols-2 gap-3">
               {DETAIL_MACROS.map(({ key, label, unit }) => (
-                <div key={key} className="p-3 rounded-xl bg-slate-50">
-                  <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">{label}</div>
-                  <div className="text-lg font-bold text-slate-900 mt-0.5">
+                <div key={key} className="p-3 rounded-xl bg-surface">
+                  <div className="text-xs font-medium text-gray-500 uppercase tracking-wider">{label}</div>
+                  <div className="text-lg font-bold text-white mt-0.5">
                     {typeof m[key] === 'number' ? `${m[key]!.toFixed(1)} ${unit}` : '—'}
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">por 100g</div>
+                  <div className="text-[10px] text-gray-500 mt-0.5">por 100g</div>
                 </div>
               ))}
             </div>
-            <div className="mt-4 p-3 rounded-xl bg-slate-50 text-xs text-slate-500">
+            <div className="mt-4 p-3 rounded-xl bg-surface text-xs text-gray-400">
               <p>Porción de referencia: {product.servingSize}</p>
               <p className="mt-1">Fuente: {getSourceLabel(product.source)}</p>
               {product.barcode && <p className="mt-1">Código: {product.barcode}</p>}
@@ -206,7 +206,7 @@ export default function ProductDetail({ productId, onClose, onAddToMeal }: Produ
         <Button variant="emerald" size="lg" fullWidth onClick={() => addToMeal('lunch')}>
           Agregar al almuerzo ({grams}g)
         </Button>
-        <Button variant="outline" size="md" fullWidth onClick={() => addToMeal('dinner')}>
+        <Button variant="outline" size="md" fullWidth onClick={() => addToMeal('dinner')} className="border-border/50 hover:bg-surface-hover">
           Agregar a la cena ({grams}g)
         </Button>
       </div>

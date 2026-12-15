@@ -49,11 +49,11 @@ export default function PhotoInput({ onAnalysis }: PhotoInputProps) {
   const analyze = async () => {
     if (!file) return setError('Selecciona o toma una foto primero.');
     if (!geminiService['apiKey']) return setError('Configura tu API Key de Gemini en Ajustes.');
-    
+
     setLoading(true);
     setError(null);
     setSuccess(false);
-    
+
     try {
       const base64 = await fileToBase64(file);
       const analysis = await geminiService.analyzeImage(base64, file.type, context);
@@ -67,7 +67,7 @@ export default function PhotoInput({ onAnalysis }: PhotoInputProps) {
   };
 
   return (
-    <Card variant="outlined" padding="lg" radius="3xl">
+    <Card variant="outlined" padding="lg" radius="3xl" className="border-border/50">
       <input
         ref={fileInputRef}
         type="file"
@@ -80,7 +80,7 @@ export default function PhotoInput({ onAnalysis }: PhotoInputProps) {
       <div className="space-y-4">
         <div className="relative">
           {preview ? (
-            <div className="aspect-video rounded-2xl overflow-hidden border-2 border-emerald-200 bg-emerald-50 relative">
+            <div className="aspect-video rounded-2xl overflow-hidden border-2 border-gold/30 bg-surface relative">
               <img
                 src={preview}
                 alt="Vista previa"
@@ -89,7 +89,7 @@ export default function PhotoInput({ onAnalysis }: PhotoInputProps) {
               <button
                 type="button"
                 onClick={removeImage}
-                className="absolute top-3 right-3 p-2 rounded-full bg-white/90 backdrop-blur text-red-500 hover:bg-red-50 active:scale-95 transition-all shadow-sm"
+                className="absolute top-3 right-3 p-2 rounded-full bg-card/90 backdrop-blur text-red-400 hover:bg-red-500/10 active:scale-95 transition-all shadow-sm"
                 aria-label="Eliminar imagen"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -102,14 +102,14 @@ export default function PhotoInput({ onAnalysis }: PhotoInputProps) {
             <button
               type="button"
               onClick={triggerFileInput}
-              className="w-full aspect-video rounded-2xl border-2 border-dashed border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50 transition-all flex flex-col items-center justify-center p-6 gap-3 cursor-pointer"
+              className="w-full aspect-video rounded-2xl border-2 border-dashed border-border/50 bg-surface hover:border-gold/50 hover:bg-gold/5 transition-all flex flex-col items-center justify-center p-6 gap-3 cursor-pointer"
             >
-              <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center">
-                <Camera className="w-8 h-8 text-emerald-500" />
+              <div className="w-16 h-16 rounded-full bg-gold/20 flex items-center justify-center">
+                <Camera className="w-8 h-8 text-gold" />
               </div>
               <div className="text-center">
-                <p className="font-medium text-slate-700">Tomar foto o seleccionar imagen</p>
-                <p className="text-xs text-slate-400 mt-1">Toca para abrir la cámara o galería</p>
+                <p className="font-medium text-white">Tomar foto o seleccionar imagen</p>
+                <p className="text-xs text-gray-400 mt-1">Toca para abrir la cámara o galería</p>
               </div>
             </button>
           )}
@@ -133,7 +133,7 @@ export default function PhotoInput({ onAnalysis }: PhotoInputProps) {
         />
 
         {error && (
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-100 text-red-700 text-sm">
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="8" x2="12" y2="12"></line>
@@ -143,7 +143,7 @@ export default function PhotoInput({ onAnalysis }: PhotoInputProps) {
           </div>
         )}
         {success && (
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm animate-scale-in">
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm animate-scale-in">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
@@ -160,10 +160,17 @@ export default function PhotoInput({ onAnalysis }: PhotoInputProps) {
           disabled={loading || !file}
           onClick={analyze}
         >
-          {loading ? 'Analizando con IA...' : <><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> Analizar con IA</>}
+          {loading ? 'Analizando con IA...' : (
+            <>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg> Analizar con IA
+            </>
+          )}
         </Button>
 
-        <p className="text-center text-xs text-slate-400">
+        <p className="text-center text-xs text-gray-400">
           Requiere API Key de Gemini configurada en Ajustes
         </p>
       </div>

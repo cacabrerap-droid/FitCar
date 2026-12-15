@@ -40,7 +40,7 @@ export const Modal = ({ open, onClose, title, children, size = 'md', showCloseBu
   return (
     <>
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end justify-center pb-safe-bottom"
+        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end justify-center pb-safe-bottom"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
@@ -48,18 +48,18 @@ export const Modal = ({ open, onClose, title, children, size = 'md', showCloseBu
       >
         <div
           className={cn(
-            'bg-white rounded-t-4xl shadow-2xl w-full',
+            'bg-card rounded-t-4xl shadow-elevated w-full border border-border',
             sizes[size],
             'max-h-[90vh] flex flex-col animate-slide-up'
           )}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 sticky top-0 bg-white z-10 rounded-t-4xl">
-            <h2 id="modal-title" className="text-lg font-semibold text-slate-900">{title}</h2>
+          <div className="flex items-center justify-between px-4 py-3 border-b border-border sticky top-0 bg-card/95 backdrop-blur z-10 rounded-t-4xl">
+            <h2 id="modal-title" className="text-lg font-bold text-white">{title}</h2>
             {showCloseButton && (
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 active:scale-95 transition-all"
+                className="p-2 rounded-xl bg-surface text-gray-400 hover:bg-surface-hover active:scale-95 transition-all"
                 aria-label="Cerrar"
               >
                 <X className="w-5 h-5" />
@@ -76,12 +76,11 @@ export const Modal = ({ open, onClose, title, children, size = 'md', showCloseBu
 };
 
 export const BottomSheet = ({ open, onClose, title, children, size = 'md' }: ModalProps) => {
-  // Alias for Modal with bottom sheet behavior
   return <Modal open={open} onClose={onClose} title={title} children={children} size={size} />;
 };
 
 export const SuccessToast = ({ message, onClose }: { message: string; onClose: () => void }) => (
-  <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-emerald-600 text-white shadow-[0_4px_20px_-4px_rgb(16_185_129_/_0.4)] animate-slide-up">
+  <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-emerald-500/90 text-white shadow-emerald-glow animate-slide-up">
     <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
     <span className="text-sm font-medium">{message}</span>
     <Button variant="ghost" size="sm" onClick={onClose} className="ml-2 p-1.5 text-white hover:bg-white/20" aria-label="Cerrar">
@@ -91,7 +90,7 @@ export const SuccessToast = ({ message, onClose }: { message: string; onClose: (
 );
 
 export const ErrorToast = ({ message, onClose }: { message: string; onClose: () => void }) => (
-  <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-600 text-white shadow-[0_4px_20px_-4px_rgb(239_68_68_/_0.4)] animate-slide-up">
+  <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-500/90 text-white shadow-[0_4px_20px_-4px_rgb(239_68_68_/_0.4)] animate-slide-up">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10"></circle>
       <line x1="15" y1="9" x2="9" y2="15"></line>

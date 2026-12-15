@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
-import { Plus, Camera, Mic, Barcode, Search, X } from 'lucide-react';
+import { Plus, Camera, Mic, Barcode, Search, X, BookOpen } from 'lucide-react';
 import { Button, IconButton } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { cn } from '../ui/utils';
 
-export type FabAction = 'photo' | 'voice' | 'barcode' | 'search';
+export type FabAction = 'photo' | 'voice' | 'barcode' | 'search' | 'recipe';
 
 interface FloatingAddButtonProps {
   onAction: (action: FabAction) => void;
@@ -12,10 +12,11 @@ interface FloatingAddButtonProps {
 }
 
 const FAB_ACTIONS: { action: FabAction; label: string; icon: React.ReactNode; color: string; bg: string }[] = [
-  { action: 'photo', label: 'Foto', icon: <Camera className="w-6 h-6" />, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-  { action: 'voice', label: 'Voz', icon: <Mic className="w-6 h-6" />, color: 'text-blue-600', bg: 'bg-blue-50' },
-  { action: 'barcode', label: 'Código', icon: <Barcode className="w-6 h-6" />, color: 'text-orange-600', bg: 'bg-orange-50' },
-  { action: 'search', label: 'Buscar', icon: <Search className="w-6 h-6" />, color: 'text-amber-600', bg: 'bg-amber-50' },
+  { action: 'photo', label: 'Foto', icon: <Camera className="w-6 h-6" />, color: 'text-protein', bg: 'bg-protein/20' },
+  { action: 'voice', label: 'Voz', icon: <Mic className="w-6 h-6" />, color: 'text-emerald', bg: 'bg-emerald/20' },
+  { action: 'barcode', label: 'Escáner', icon: <Barcode className="w-6 h-6" />, color: 'text-carbs', bg: 'bg-carbs/20' },
+  { action: 'search', label: 'Buscar', icon: <Search className="w-6 h-6" />, color: 'text-gold', bg: 'bg-gold/20' },
+  { action: 'recipe', label: 'Receta', icon: <BookOpen className="w-6 h-6" />, color: 'text-fat', bg: 'bg-fat/20' },
 ];
 
 export default function FloatingAddButton({ onAction, disabled = false }: FloatingAddButtonProps) {
@@ -53,20 +54,20 @@ export default function FloatingAddButton({ onAction, disabled = false }: Floati
           {FAB_ACTIONS.map(({ action, label, icon, color, bg }) => (
             <IconButton
               key={action}
-              variant={bg.replace('bg-', '') as 'emerald' | 'protein' | 'carbs' | 'fat'}
+              variant="default"
               size="md"
               onClick={() => handleAction(action)}
               aria-label={label}
               className="flex flex-col items-center justify-center gap-1 px-1"
             >
-              <span className={cn('w-12 h-12 rounded-2xl flex items-center justify-center', color)}>
+              <span className={cn('w-12 h-12 rounded-2xl flex items-center justify-center', bg, color)}>
                 {icon}
               </span>
-              <span className="text-[10px] font-semibold text-slate-700">{label}</span>
+              <span className="text-[10px] font-semibold text-white">{label}</span>
             </IconButton>
           ))}
         </Card>
-        <div className="w-3 h-3 bg-white rotate-45 -translate-x-1/2 left-1/2 absolute bottom-[-6px] border-b border-r border-slate-100" />
+        <div className="w-3 h-3 bg-card rotate-45 -translate-x-1/2 left-1/2 absolute bottom-[-6px] border-b border-r border-border" />
       </div>
 
       {/* Main FAB Button */}
@@ -76,7 +77,7 @@ export default function FloatingAddButton({ onAction, disabled = false }: Floati
         onClick={toggleMenu}
         disabled={disabled}
         aria-label={open ? 'Cerrar menú de agregar' : 'Agregar comida'}
-        className="shadow-[0_4px_20px_-4px_rgb(16_185_129_/_0.4),_0_2px_8px_-2px_rgb(16_185_129_/_0.2)] active:scale-[0.92] transition-transform"
+        className="shadow-emerald-glow active:scale-[0.92] transition-transform"
       >
         {open ? <X className="w-6 h-6" /> : <Plus className="w-6 h-6" />}
       </Button>

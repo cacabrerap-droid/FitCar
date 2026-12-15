@@ -45,18 +45,18 @@ export default function BarcodeScanner({ onProduct, onAnalysis }: BarcodeScanner
 
     setError(null);
     setScanning(true);
-    
+
     try {
       const id = 'qr-reader';
       containerRef.current.id = id;
       const html5Qrcode = new Html5Qrcode(id);
       html5QrcodeRef.current = html5Qrcode;
-      
+
       const cameras = await Html5Qrcode.getCameras();
       if (cameras.length === 0) throw new Error('No se encontró cámara.');
-      
+
       const backCamera = cameras.find((c: any) => c.label.toLowerCase().includes('back')) || cameras[0];
-      
+
       await html5Qrcode.start(
         backCamera.id,
         { fps: 10, qrbox: { width: 250, height: 250 } },
@@ -99,7 +99,7 @@ export default function BarcodeScanner({ onProduct, onAnalysis }: BarcodeScanner
     setLoading(true);
     setError(null);
     setSuccess(false);
-    
+
     try {
       const p = await fetchProductByBarcode(manualBarcode.trim());
       if (!p) throw new Error('Producto no encontrado en Open Food Facts.');
@@ -131,11 +131,11 @@ export default function BarcodeScanner({ onProduct, onAnalysis }: BarcodeScanner
   const analyzeLabel = useCallback(async () => {
     if (!labelPhoto) return setError('Selecciona una foto de la tabla nutricional.');
     if (!geminiService['apiKey']) return setError('Configura tu API Key de Gemini en Ajustes.');
-    
+
     setLoading(true);
     setError(null);
     setSuccess(false);
-    
+
     try {
       const base64 = await fileToBase64(labelPhoto);
       const analysis = await geminiService.analyzeNutritionLabel(base64, labelPhoto.type);
@@ -151,31 +151,31 @@ export default function BarcodeScanner({ onProduct, onAnalysis }: BarcodeScanner
   }, [labelPhoto, onAnalysis]);
 
   return (
-    <Card variant="outlined" padding="lg" radius="3xl">
+    <Card variant="outlined" padding="lg" radius="3xl" className="border-border/50">
       <div className="space-y-4">
         <div className="relative">
           <div className="flex items-center justify-between mb-3">
-            <span className="font-semibold text-slate-800">Escáner de código de barras</span>
+            <span className="font-semibold text-white">Escáner de código de barras</span>
             {scanning && (
-              <span className="text-xs font-medium text-emerald-600 flex items-center gap-1">
+              <span className="text-xs font-medium text-emerald-400 flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 Escaneando...
               </span>
             )}
           </div>
 
-          <div 
-            ref={containerRef} 
-            className="aspect-video bg-slate-100 rounded-2xl border-2 border-slate-200 flex items-center justify-center relative overflow-hidden"
+          <div
+            ref={containerRef}
+            className="aspect-video bg-surface rounded-2xl border-2 border-border/50 flex items-center justify-center relative overflow-hidden"
           >
             {!scanning && (
-              <div className="text-center text-slate-400 p-4">
-                <Camera className="w-16 h-16 mx-auto mb-3 text-slate-300" />
-                <p className="text-sm font-medium text-slate-500">Apunta al código de barras</p>
-                <p className="text-xs text-slate-400 mt-1">EAN-13, UPC-A, etc.</p>
+              <div className="text-center text-gray-400 p-4">
+                <Camera className="w-16 h-16 mx-auto mb-3 text-gray-600" />
+                <p className="text-sm font-medium text-gray-500">Apunta al código de barras</p>
+                <p className="text-xs text-gray-500 mt-1">EAN-13, UPC-A, etc.</p>
               </div>
             )}
-            
+
             {scanning && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="w-64 h-32 border-2 border-emerald-500 rounded-lg animate-pulse relative">
@@ -220,26 +220,26 @@ export default function BarcodeScanner({ onProduct, onAnalysis }: BarcodeScanner
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-100 text-red-700 text-sm">
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />
             <span>{error}</span>
           </div>
         )}
         {success && product && (
-          <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 animate-scale-in">
+          <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 animate-scale-in">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                   <polyline points="22 4 12 14.01 9 11.01"></polyline>
                 </svg>
               </div>
               <div className="flex-1">
-                <p className="font-semibold text-emerald-800">¡Producto encontrado!</p>
-                <p className="text-sm text-emerald-700">{product.name}</p>
+                <p className="font-semibold text-emerald-400">¡Producto encontrado!</p>
+                <p className="text-sm text-emerald-500">{product.name}</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 text-sm text-emerald-700 mb-3">
+            <div className="flex items-center gap-4 text-sm text-emerald-500 mb-3">
               {product.brand && <span className="flex items-center gap-1"><Search className="w-4 h-4" />{product.brand}</span>}
               <span className="flex items-center gap-1"><Barcode className="w-4 h-4" />{product.barcode}</span>
               <span className="flex items-center gap-1">{product.servingSize}</span>
@@ -252,33 +252,33 @@ export default function BarcodeScanner({ onProduct, onAnalysis }: BarcodeScanner
 
         <div className="relative my-2">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-border/50" />
           </div>
           <div className="relative flex justify-center text-sm">
-            <span className="px-4 bg-white text-slate-400">O</span>
+            <span className="px-4 bg-bg text-gray-500">O</span>
           </div>
         </div>
 
         <div className="space-y-3">
-          <div className="font-semibold text-slate-800">Foto de tabla nutricional</div>
-          
+          <div className="font-semibold text-white">Foto de tabla nutricional</div>
+
           {labelPreview ? (
-            <div className="relative aspect-video rounded-2xl overflow-hidden border-2 border-emerald-200 bg-emerald-50">
+            <div className="relative aspect-video rounded-2xl overflow-hidden border-2 border-gold/30 bg-surface">
               <img src={labelPreview} alt="Tabla nutricional" className="w-full h-full object-cover" />
               <button
                 type="button"
                 onClick={removeLabelPhoto}
-                className="absolute top-3 right-3 p-2 rounded-full bg-white/90 backdrop-blur text-red-500 hover:bg-red-50"
+                className="absolute top-3 right-3 p-2 rounded-full bg-card/90 backdrop-blur text-red-400 hover:bg-red-500/10"
                 aria-label="Eliminar imagen"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
           ) : (
-            <label className="w-full aspect-video rounded-2xl border-2 border-dashed border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50 transition-all flex flex-col items-center justify-center p-6 gap-3 cursor-pointer">
-              <ImageIcon className="w-12 h-12 text-slate-300" />
-              <p className="font-medium text-slate-600">Seleccionar foto de la tabla</p>
-              <p className="text-xs text-slate-400">La IA extraerá los valores nutricionales</p>
+            <label className="w-full aspect-video rounded-2xl border-2 border-dashed border-border/50 bg-surface hover:border-gold/50 hover:bg-gold/5 transition-all flex flex-col items-center justify-center p-6 gap-3 cursor-pointer">
+              <ImageIcon className="w-12 h-12 text-gray-500" />
+              <p className="font-medium text-gray-300">Seleccionar foto de la tabla</p>
+              <p className="text-xs text-gray-500">La IA extraerá los valores nutricionales</p>
               <input
                 type="file"
                 accept="image/*"
@@ -307,7 +307,7 @@ export default function BarcodeScanner({ onProduct, onAnalysis }: BarcodeScanner
             {loading ? 'Extrayendo con IA...' : <><Send className="w-5 h-5 mr-2" /> Extraer con IA</>}
           </Button>
 
-          <p className="text-center text-xs text-slate-400">
+          <p className="text-center text-xs text-gray-400">
             Si el producto no existe en la base de datos, usa esta opción
           </p>
         </div>

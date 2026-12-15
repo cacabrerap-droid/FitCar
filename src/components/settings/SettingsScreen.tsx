@@ -48,8 +48,8 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
   return (
     <Card variant="elevated" padding="lg" radius="3xl" className="animate-slide-up">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-bold text-slate-900">Ajustes</h2>
-        <button onClick={onClose} className="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 active:scale-95 transition-all" aria-label="Cerrar">
+        <h2 className="text-lg font-bold text-white">Ajustes</h2>
+        <button onClick={onClose} className="p-2 rounded-xl bg-surface text-gray-400 hover:bg-surface-hover active:scale-95 transition-all" aria-label="Cerrar">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -60,8 +60,8 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
       {toast && (
         <div className={`mb-4 p-3 rounded-xl flex items-center gap-2 animate-slide-up ${
           toast.type === 'success' 
-            ? 'bg-emerald-50 border border-emerald-100 text-emerald-700' 
-            : 'bg-red-50 border border-red-100 text-red-700'
+            ? 'bg-emerald-500/20 border border-emerald-500/30 text-emerald-400' 
+            : 'bg-red-500/20 border border-red-500/30 text-red-400'
         }`}>
           {toast.type === 'success' ? (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
@@ -80,70 +80,70 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
       )}
 
       <div className="space-y-6">
-        <div className="border-b border-slate-100 pb-6">
-          <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+        <div className="border-b border-border pb-6">
+          <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75z"></path>
             </svg>
             Metas diarias
           </h3>
-          <p className="text-xs text-slate-500 mb-4">Personaliza tus objetivos nutricionales</p>
+          <p className="text-xs text-gray-400 mb-4">Personaliza tus objetivos nutricionales</p>
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-emerald-50 rounded-2xl p-4">
-              <label className="block text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-2">Calorías</label>
+            <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4">
+              <label className="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Calorías</label>
               <input
                 type="number"
                 value={goals.calories}
                 onChange={(e) => onGoalsChange({ ...goals, calories: parseInt(e.target.value) || 0 })}
-                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold text-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-white font-bold text-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 placeholder:text-gray-500"
                 placeholder="1800"
               />
-              <span className="text-xs text-slate-400 mt-1">kcal/día</span>
+              <span className="text-xs text-gray-400 mt-1">kcal/día</span>
             </div>
-            <div className="bg-blue-50 rounded-2xl p-4">
-              <label className="block text-xs font-semibold text-blue-700 uppercase tracking-wider mb-2">Proteína</label>
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-4">
+              <label className="block text-xs font-semibold text-blue-400 uppercase tracking-wider mb-2">Proteína</label>
               <input
                 type="number"
                 value={goals.protein}
                 onChange={(e) => onGoalsChange({ ...goals, protein: parseInt(e.target.value) || 0 })}
-                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold text-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-white font-bold text-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 placeholder:text-gray-500"
                 placeholder="140"
               />
-              <span className="text-xs text-slate-400 mt-1">g/día</span>
+              <span className="text-xs text-gray-400 mt-1">g/día</span>
             </div>
-            <div className="bg-orange-50 rounded-2xl p-4">
-              <label className="block text-xs font-semibold text-orange-700 uppercase tracking-wider mb-2">Carbohidratos</label>
+            <div className="bg-orange-500/10 border border-orange-500/20 rounded-2xl p-4">
+              <label className="block text-xs font-semibold text-orange-400 uppercase tracking-wider mb-2">Carbohidratos</label>
               <input
                 type="number"
                 value={goals.carbs}
                 onChange={(e) => onGoalsChange({ ...goals, carbs: parseInt(e.target.value) || 0 })}
-                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold text-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-white font-bold text-xl focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 placeholder:text-gray-500"
                 placeholder="198"
               />
-              <span className="text-xs text-slate-400 mt-1">g/día</span>
+              <span className="text-xs text-gray-400 mt-1">g/día</span>
             </div>
-            <div className="bg-amber-50 rounded-2xl p-4">
-              <label className="block text-xs font-semibold text-amber-700 uppercase tracking-wider mb-2">Grasas</label>
+            <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4">
+              <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Grasas</label>
               <input
                 type="number"
                 value={goals.fat}
                 onChange={(e) => onGoalsChange({ ...goals, fat: parseInt(e.target.value) || 0 })}
-                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold text-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+                className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-white font-bold text-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 placeholder:text-gray-500"
                 placeholder="50"
               />
-              <span className="text-xs text-slate-400 mt-1">g/día</span>
+              <span className="text-xs text-gray-400 mt-1">g/día</span>
             </div>
           </div>
         </div>
 
-        <div className="border-b border-slate-100 pb-6">
-          <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+        <div className="border-b border-border pb-6">
+          <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             </svg>
             API Key de Google Gemini
           </h3>
-          <p className="text-xs text-slate-500 mb-4">
+          <p className="text-xs text-gray-400 mb-4">
             Necesaria para análisis de fotos, dictado por voz y extracción de tablas nutricionales.
             Se guarda solo en tu dispositivo (LocalStorage).
           </p>
@@ -153,12 +153,12 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
               placeholder="Pega tu API Key aquí"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 pr-12"
+              className="w-full bg-surface border border-border rounded-xl px-4 py-3.5 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold pr-12"
             />
             <button
               type="button"
               onClick={() => setShowApiKey(!showApiKey)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-600 transition-colors p-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gold transition-colors p-1"
               aria-label={showApiKey ? 'Ocultar clave' : 'Mostrar clave'}
             >
               {showApiKey ? (
@@ -178,8 +178,8 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
             Guardar clave
           </Button>
           
-          <div className="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-100">
-            <p className="text-xs font-semibold text-amber-800 mb-2 flex items-center gap-1">
+          <div className="mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+            <p className="text-xs font-semibold text-amber-400 mb-2 flex items-center gap-1">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="12" y1="8" x2="12" y2="12"></line>
@@ -187,18 +187,18 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
               </svg>
               ¿Cómo obtener tu API Key gratis?
             </p>
-            <ol className="text-xs text-amber-700 space-y-1.5 list-decimal list-inside">
-              <li>Ve a <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-900">Google AI Studio</a></li>
+            <ol className="text-xs text-amber-300 space-y-1.5 list-decimal list-inside">
+              <li>Ve a <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-200">Google AI Studio</a></li>
               <li>Inicia sesión con tu cuenta de Google</li>
               <li>Clic en "Create API Key" → "Create API key in new project"</li>
               <li>Copia la clave generada y pégala arriba</li>
             </ol>
-            <p className="text-xs text-amber-600 mt-2">Es gratis con límites generosos. La clave nunca sale de tu dispositivo.</p>
+            <p className="text-xs text-amber-500 mt-2">Es gratis con límites generosos. La clave nunca sale de tu dispositivo.</p>
           </div>
         </div>
 
-        <div className="border-b border-slate-100 pb-6">
-          <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+        <div className="border-b border-border pb-6">
+          <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="17 8 12 3 7 8"></polyline>
@@ -206,12 +206,12 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
             </svg>
             Respaldo de datos
           </h3>
-          <p className="text-xs text-slate-500 mb-4">
+          <p className="text-xs text-gray-400 mb-4">
             Tus registros y alimentos guardados están solo en este dispositivo.
             Exporta e importa para transferir entre dispositivos.
           </p>
           <div className="flex gap-2">
-            <Button variant="outline" fullWidth onClick={handleExport}>
+            <Button variant="outline" fullWidth onClick={handleExport} className="border-border/50 hover:bg-surface-hover">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 mr-2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -219,7 +219,7 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
               </svg>
               Exportar respaldo JSON
             </Button>
-            <Button variant="outline" fullWidth onClick={() => document.getElementById('import-file')?.click()}>
+            <Button variant="outline" fullWidth onClick={() => document.getElementById('import-file')?.click()} className="border-border/50 hover:bg-surface-hover">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 mr-2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="17 8 12 3 7 8"></polyline>
@@ -232,11 +232,11 @@ export default function SettingsScreen({ onClose, goals, onGoalsChange }: Settin
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 mb-4">Acerca de</h3>
-          <div className="space-y-2 text-xs text-slate-500">
-            <div className="flex justify-between"><span>Versión</span><span className="font-medium text-slate-700">1.0.0</span></div>
-            <div className="flex justify-between"><span>Almacenamiento</span><span className="font-medium text-slate-700">LocalStorage</span></div>
-            <div className="flex justify-between"><span>IA</span><span className="font-medium text-slate-700">Gemini 2.5 Flash</span></div>
+          <h3 className="text-sm font-semibold text-white mb-4">Acerca de</h3>
+          <div className="space-y-2 text-xs text-gray-400">
+            <div className="flex justify-between"><span>Versión</span><span className="font-medium text-white">1.0.0</span></div>
+            <div className="flex justify-between"><span>Almacenamiento</span><span className="font-medium text-white">LocalStorage</span></div>
+            <div className="flex justify-between"><span>IA</span><span className="font-medium text-white">Gemini 2.5 Flash</span></div>
           </div>
         </div>
       </div>
